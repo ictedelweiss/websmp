@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<!--
+  SMP EDELWEISS SCHOOL — Halaman Utama
+  =====================================
+  WordPress Usage Notes:
+  - Upload semua file gambar (logo.png, hero_student.png, dll.) ke WordPress Media Library
+  - Ganti URL gambar relatif dengan URL WordPress Media Library yang sesuai
+  - Copy seluruh konten <style> ke Custom CSS atau theme stylesheet
+  - Copy konten <script> ke bagian footer WordPress atau gunakan plugin Custom JavaScript
+  - Hapus tag <head> dan hanya gunakan konten <body> saat paste ke page builder
+-->
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SMP Edelweiss School — Pendidikan Menengah Pertama Terbaik</title>
+    <meta name="description"
+        content="SMP Edelweiss School — Sekolah Menengah Pertama dengan kurikulum terpadu yang mengembangkan karakter, akademik, dan potensi siswa secara menyeluruh.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================================
+         NAVIGATION
+    ============================================================ -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-top">
+            <span>&#128222; 08118817757</span>
+            &nbsp;|&nbsp;
+            <span>&#9993; cs@edelweiss.sch.id</span>
+            &nbsp;|&nbsp;
+            <span>&#128205; Jl. Ratna - Jatibening No.18A, Bekasi</span>
+        </div>
+        <div class="nav-main-wrapper">
+            <div class="nav-main">
+                <a href="#home" class="nav-logo">
+                    <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/logo-scaled.png" alt="SMP Edelweiss School">
+                </a>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" class="nav-link active">Home</a></li>
+                    <li><a href="#tentang" class="nav-link">About Us</a></li>
+                    <li><a href="#akademik" class="nav-link">Academics</a></li>
+                    <li><a href="#fasilitas" class="nav-link">Facilities</a></li>
+                    <li><a href="#kontak" class="nav-link">Contact Us</a></li>
+                </ul>
+                <div class="nav-right">
+                    <a href="#daftar" class="nav-cta">Enroll Now</a>
+                </div>
+                <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+    <section class="hero" id="home">
+        <!-- Floating decorative shapes -->
+        <div class="hero-shapes" aria-hidden="true">
+            <div class="shape shape-circle s1"></div>
+            <div class="shape shape-circle s2"></div>
+            <div class="shape shape-ring s3"></div>
+            <div class="shape shape-ring s4"></div>
+            <div class="shape shape-triangle s5"></div>
+            <div class="shape shape-triangle s6"></div>
+            <div class="shape shape-dot s7"></div>
+            <div class="shape shape-dot s8"></div>
+            <div class="shape shape-wave s9"></div>
+        </div>
+
+        <div class="hero-container">
+            <div class="hero-text fade-up">
+                <span class="hero-badge">&#10022; SMP Edelweiss School</span>
+                <h1>MEMBANGUN<br><span>KARAKTER</span><br>&amp; PRESTASI</h1>
+                <p>Memberikan lingkungan belajar yang inovatif, suportif, dan inspiratif untuk memaksimalkan potensi setiap siswa SMP Edelweiss School.</p>
+                <div class="hero-btns">
+                    <a href="https://wa.me/628118817757" class="btn-primary">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                        </svg>
+                        Hubungi Kami
+                    </a>
+
+                </div>
+
+            </div>
+            <div class="hero-image fade-up">
+                <img src="images/academic_image.png" alt="Siswa SMP Edelweiss School yang bersemangat">
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SECTION TITLE — Pendidikan Menengah Pertama
+    ============================================================ -->
+    <div class="page-section-label">
+        <h2>Pendidikan Menengah Pertama</h2>
+        <div class="title-divider"></div>
+    </div>
+
+    <!-- ============================================================
+         ABOUT SECTION
+    ============================================================ -->
+    <section class="about" id="tentang">
+        <div class="section-container about-container">
+            <div class="about-image-col fade-up">
+                <div class="about-img-wrapper">
+                    <img src="images/about_image.png" alt="Suasana ruang kelas SMP Edelweiss">
+                    <div class="about-deco" aria-hidden="true"></div>
+                </div>
+            </div>
+            <div class="about-content fade-up">
+                <span class="section-label">Tentang Kami</span>
+                <h2>Temukan Masa Depan Cerah di SMP Edelweiss</h2>
+                <p>Di SMP Edelweiss, kami percaya bahwa masa SMP adalah lebih dari sekadar batu loncatan — inilah di mana keajaiban penemuan diri terjadi. Kami memandang setiap siswa sebagai individu yang unik, dan misi kami adalah menumbuhkan potensi mereka melalui perjalanan belajar yang menyenangkan sekaligus akademis yang kuat.</p>
+                <p>Kami tidak hanya mengajar; kami menginspirasi. Dengan memadukan kurikulum kelas dunia bersama lingkungan belajar yang aktif dan menyenangkan, kami memastikan setiap siswa semangat datang ke sekolah setiap harinya.</p>
+                <div class="about-features">
+                    <div class="feature-item">
+                        <div class="feature-icon">&#127891;</div>
+                        <div class="feature-text">
+                            <h4>Belajar yang Seru &amp; Dinamis</h4>
+                            <p>Lupakan ceramah membosankan! Kelas kami aktif, langsung dipraktikkan, dan dirancang agar siswa terus berpikir kritis dan antusias.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#11088;</div>
+                        <div class="feature-text">
+                            <h4>Standar Global</h4>
+                            <p>Kami menggunakan kurikulum Pearson yang diakui internasional, memberikan siswa keunggulan kompetitif dengan memadukan perspektif global dan kearifan lokal.</p>
+                        </div>
+                    </div>
+                    <div class="feature-item">
+                        <div class="feature-icon">&#128300;</div>
+                        <div class="feature-text">
+                            <h4>Pertumbuhan Menyeluruh</h4>
+                            <p>Kami fokus pada seluruh aspek anak Anda — akademis, kecerdasan emosional, keterampilan sosial, dan karakter — mempersiapkan mereka tidak hanya untuk SMA, tapi untuk kehidupan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         CURRICULUM SECTION
+    ============================================================ -->
+    <section class="curriculum" id="akademik">
+        <div class="section-container curriculum-layout">
+            <div class="curriculum-text fade-up">
+                <span class="section-label">Akademik</span>
+                <h2>Kurikulum SMP Edelweiss</h2>
+                <p>Kurikulum kami dirancang untuk mendukung perkembangan siswa secara maksimal. Kami mengintegrasikan Kurikulum Nasional dengan program pengayaan global yang berfokus pada:</p>
+                <ul class="curriculum-list">
+                    <li>
+                        <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Pendidikan Karakter &amp; Moral
+                    </li>
+                    <li>
+                        <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Penguasaan Bahasa Asing (Inggris &amp; Mandarin)
+                    </li>
+                    <li>
+                        <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        STEM (Sains, Teknologi, Teknik, Matematika)
+                    </li>
+                    <li>
+                        <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Keterampilan Berpikir Kritis &amp; Problem Solving
+                    </li>
+                    <li>
+                        <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd"
+                                d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                clip-rule="evenodd" />
+                        </svg>
+                        Seni, Budaya &amp; Olahraga Terpadu
+                    </li>
+                </ul>
+                <p class="curriculum-note">Pendekatan pembelajaran kami menitikberatkan pada partisipasi aktif siswa, eksperimen, dan proyek kolaboratif untuk mempersiapkan mereka menjadi pemimpin masa depan.</p>
+            </div>
+            <div class="curriculum-image fade-up">
+                <div class="curriculum-img-wrapper">
+                    <img src="images/academic_image.png" alt="Siswa belajar di laboratorium sains Edelweiss">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         GRADE LEVEL TABS
+    ============================================================ -->
+    <section class="grade-levels">
+        <div class="grade-container">
+            <div class="grade-buttons">
+                <button class="grade-btn grade-7 active" data-grade="7">
+                    Kelas 7<br><small>Grade 7</small>
+                </button>
+                <button class="grade-btn grade-8" data-grade="8">
+                    Kelas 8<br><small>Grade 8</small>
+                </button>
+                <button class="grade-btn grade-9" data-grade="9">
+                    Kelas 9<br><small>Grade 9</small>
+                </button>
+            </div>
+
+            <div class="grade-content active" id="grade-7">
+                <div class="grade-info">
+                    <div class="grade-info-text">
+                        <h3>Kelas 7 — Fondasi yang Kuat</h3>
+                        <p>Tahun pertama di SMP Edelweiss dirancang untuk membantu siswa beradaptasi dengan lingkungan baru sekaligus membangun fondasi akademik yang kuat. Penekanan pada pengembangan kebiasaan belajar yang baik, rasa ingin tahu, dan kepercayaan diri.</p>
+                        <a href="#" class="btn-primary" style="display:inline-flex;margin-top:16px;">Pelajari Lebih Lanjut &#8594;</a>
+                    </div>
+                    <div class="grade-subjects">
+                        <h4>Mata Pelajaran</h4>
+                        <div class="subject-tags">
+                            <span class="subject-tag">Mathematics</span>
+                            <span class="subject-tag">Integrated Science</span>
+                            <span class="subject-tag">English</span>
+                            <span class="subject-tag">Computing</span>
+                            <span class="subject-tag">Bahasa Indonesia</span>
+                            <span class="subject-tag">Global Citizenship</span>
+                            <span class="subject-tag">Music</span>
+                            <span class="subject-tag">Physical Education</span>
+                            <span class="subject-tag">Religion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grade-content" id="grade-8">
+                <div class="grade-info">
+                    <div class="grade-info-text">
+                        <h3>Year 8 — Exploration &amp; Development</h3>
+                        <p>In Year 8, Students begin to explore their interests and talents in greater depth. The science project programme, competitions and leadership activities are further strengthened to develop students’ analytical skills and creativity.</p>
+                    </div>
+                    <div class="grade-subjects">
+                        <h4>Mata Pelajaran</h4>
+                        <div class="subject-tags">
+                            <span class="subject-tag">Mathematics</span>
+                            <span class="subject-tag">Integrated Science</span>
+                            <span class="subject-tag">English</span>
+                            <span class="subject-tag">Computing</span>
+                            <span class="subject-tag">Bahasa Indonesia</span>
+                            <span class="subject-tag">Global Citizenship</span>
+                            <span class="subject-tag">Music</span>
+                            <span class="subject-tag">Physical Education</span>
+                            <span class="subject-tag">Religion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="grade-content" id="grade-9">
+                <div class="grade-info">
+                    <div class="grade-info-text">
+                        <h3>Year 9 — Preparing for Upper Secondary/High School</h3>
+                        <p>Year 9 focuses on comprehensive academic reinforcement to prepare students for both national and Pearson examinations, whilst also helping them choose their next stage of education.</p>
+                    </div>
+                    <div class="grade-subjects">
+                        <h4>Mata Pelajaran</h4>
+                        <div class="subject-tags">
+                            <span class="subject-tag">Mathematics</span>
+                            <span class="subject-tag">Integrated Science</span>
+                            <span class="subject-tag">English</span>
+                            <span class="subject-tag">Computing</span>
+                            <span class="subject-tag">Bahasa Indonesia</span>
+                            <span class="subject-tag">Global Citizenship</span>
+                            <span class="subject-tag">Music</span>
+                            <span class="subject-tag">Physical Education</span>
+                            <span class="subject-tag">Religion</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FACILITIES SECTION
+    ============================================================ -->
+    <section class="facilities" id="fasilitas">
+        <div class="facilities-inner">
+            <div class="facilities-header-col fade-up">
+                <h2>Facilities</h2>
+                <div class="fac-divider"></div>
+                <p>We provide comprehensive and modern facilities to support the teaching and learning process as well as the development of interests and talents of Edelweiss Middle School students.</p>
+                <a href="#" class="btn-outline-white">View All &#8594;</a>
+            </div>
+            <div class="facilities-grid">
+                <div class="facility-card fade-up">
+                    <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/facility_classroom.jpg" alt="Ruang Kelas Interaktif SMP Edelweiss">
+                    <div class="facility-overlay">
+                        <h4>Interactive Classrooms</h4>
+                        <p>Equipped with projectors and digital boards</p>
+                    </div>
+                </div>
+                <div class="facility-card fade-up">
+                    <img src="images/lab_image.png" alt="Laboratorium Sains SMP Edelweiss">
+                    <div class="facility-overlay">
+                        <h4>Science Laboratory</h4>
+                        <p>Complete &amp; modern science equipment</p>
+                    </div>
+                </div>
+                <div class="facility-card fade-up">
+                    <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/facility_sports.jpg" alt="Lapangan Olahraga SMP Edelweiss">
+                    <div class="facility-overlay">
+                        <h4>Sports Field</h4>
+                        <p>Outdoor multifunctional sports area</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         ENROLLMENT CTA BANNER
+    ============================================================ -->
+    <section class="enrollment-cta" id="daftar">
+        <div class="cta-inner">
+            <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/news_event1.jpg" alt="Konsultasi Pendaftaran SMP Edelweiss" class="cta-bg-img">
+            <div class="cta-overlay"></div>
+            <div class="cta-box fade-up">
+                <h3>Enrollment Consultation</h3>
+                <p>Discuss the educational future of your children with us at SMP Edelweiss School.</p>
+                <a href="https://wa.me/628118817757" class="btn-enroll">
+                    Enroll Now
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FAQ SECTION
+    ============================================================ -->
+    <section class="faq">
+        <div class="section-container faq-container">
+            <div class="section-header">
+                <span class="section-label">FAQ</span>
+                <h2>Frequently Asked Questions</h2>
+                <p>Find answers to common questions about SMP Edelweiss School.</p>
+            </div>
+            <div class="faq-grid">
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>When does the new student admission period start?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">The first wave of enrollment starts from October to December. The second wave will open in January depending on seat availability. Please contact us for more information.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Is there a School Bus facility?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes, we provide School Bus services for certain areas. Please contact the administration for route information and bus service fees.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>What about the extracurricular programs at SMP Edelweiss?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">We have more than 15 extracurricular clubs ranging from Sports (Basketball, Futsal, Swimming), Arts (Music, Dance, Drama), to Academics (Robotics, English Club, Coding, Science Olympiad).</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">
+                        <span>Are scholarships available for outstanding students?</span>
+                        <span class="faq-icon">+</span>
+                    </div>
+                    <div class="faq-answer">
+                        <div class="faq-answer-inner">Yes, Edelweiss School provides scholarship programs for academic and non-academic achievements. Please check the new student admissions menu for information on scholarship requirements and application procedures.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+    <footer id="kontak">
+        <div class="footer-inner">
+            <div class="footer-grid">
+                <!-- Brand -->
+                <div class="footer-brand">
+                    <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/logo-scaled.png" alt="SMP Edelweiss School" class="footer-logo">
+                    <p>Becoming a leading educational institution that produces a generation of excellent character, global insight, and high achievement.</p>
+                    <div class="footer-social">
+                        <a href="https://www.instagram.com/edelweiss.school/" target="_blank" aria-label="Instagram">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.7-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.linkedin.com/company/edelweissschool/" target="_blank" aria-label="LinkedIn">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                            </svg>
+                        </a>
+                        <a href="https://www.tiktok.com/@edelweiss.school" target="_blank" aria-label="TikTok">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                            </svg>
+                        </a>
+                        <a href="https://www.youtube.com/c/EdelweissSchoolIndonesia" target="_blank" aria-label="YouTube">
+                            <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" />
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Headquarter -->
+                <div class="footer-col">
+                    <h4>Headquarter</h4>
+                    <address>
+                        <strong class="ft-accent">Address:</strong><br>
+                        Lapangan Tenis, Jl. Ratna - Jatibening No.18A,<br>
+                        RT.010/RW.013, Jatibening, Kec. Pd. Gede,<br>
+                        Bekasi City, West Java 17412<br><br>
+                        <strong class="ft-accent">Phone:</strong> 08118817757<br>
+                        <strong class="ft-accent">Email:</strong> cs@edelweiss.sch.id<br>
+                        <strong class="ft-accent">Web:</strong> www.edelweiss.sch.id
+                    </address>
+                </div>
+
+                <!-- Information Links -->
+                <div class="footer-col">
+                    <h4>Information</h4>
+                    <ul>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Curriculum</a></li>
+                        <li><a href="#">Enrollment</a></li>
+                        <li><a href="#">Facilities</a></li>
+                        <li><a href="#">Activities</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                    </ul>
+                </div>
+
+                <!-- Hours + Newsletter -->
+                <div class="footer-col">
+                    <h4>Operational Hours</h4>
+                    <ul class="hours-list">
+                        <li>Monday &ndash; Friday: 07:00 &ndash; 16:00</li>
+                        <li>Saturday: 07:00 &ndash; 12:00</li>
+                        <li>Sunday: Closed</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="footer-bottom-inner">
+                <p>Copyright &copy; 2026 SMP Edelweiss School. All rights reserved.</p>
+                <p>Made with &#10084; for Education</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

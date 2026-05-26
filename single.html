@@ -1,0 +1,4488 @@
+<!-- 
+  SMP EDELWEISS SCHOOL — WORDPRESS CUSTOM HTML WIDGET CODE
+  =======================================================
+  Petunjuk Penggunaan di WordPress:
+  1. Copy seluruh kode di bawah ini.
+  2. Paste ke dalam widget "Custom HTML" (HTML Kustom) di WordPress.
+  3. Kode ini sudah disesuaikan agar seluruh gaya (CSS) terisolasi di dalam kontainer 
+     .edelweiss-wp-widget sehingga TIDAK AKAN merusak atau bentrok dengan tema WordPress Anda.
+  4. Hapus bagian Navigasi (<nav>) atau Footer (<footer>) di bawah jika tema WordPress Anda 
+     sudah memilikinya secara bawaan.
+-->
+
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+
+    :root {
+        --navy: #0A3F5C;
+        --navy-dark: #072B40;
+        --navy-mid: #155478;
+        --navy-light: #1a6a96;
+        --yellow: #F4C324;
+        --yellow-dark: #D4A814;
+        --yellow-bg: #FFF8E1;
+        --teal: #1a7fa1;
+        --white: #ffffff;
+        --gray-bg: #F5F7FA;
+        --gray-light: #EEF1F5;
+        --gray: #6B7280;
+        --gray-dark: #374151;
+        --text: #1F2937;
+        --radius-sm: 8px;
+        --radius-md: 16px;
+        --radius-lg: 24px;
+        --radius-xl: 32px;
+        --shadow-sm: 0 4px 15px rgba(0, 0, 0, 0.05);
+        --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.08);
+        --shadow-lg: 0 20px 40px rgba(10, 63, 92, 0.12);
+        --trans: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .edelweiss-wp-widget *,
+    .edelweiss-wp-widget *::before,
+    .edelweiss-wp-widget *::after {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    .edelweiss-wp-widget {
+        scroll-behavior: smooth;
+        font-size: 16px;
+    }
+
+    .edelweiss-wp-widget {
+        font-family: 'Poppins', sans-serif;
+        color: var(--text);
+        background: var(--white);
+        overflow-x: hidden;
+        line-height: 1.6;
+    }
+
+    .edelweiss-wp-widget img {
+        max-width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    .edelweiss-wp-widget a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .edelweiss-wp-widget ul {
+        list-style: none;
+    }
+
+    .edelweiss-wp-widget .section-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 5%;
+    }
+
+    .edelweiss-wp-widget .section-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .edelweiss-wp-widget .section-label {
+        display: inline-block;
+        background: rgba(10, 63, 92, 0.08);
+        color: var(--navy);
+        padding: 5px 18px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .edelweiss-wp-widget .section-label-light {
+        display: inline-block;
+        background: rgba(255, 255, 255, 0.15);
+        color: var(--yellow);
+        padding: 5px 18px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 12px;
+    }
+
+    .edelweiss-wp-widget .section-header h2 {
+        font-size: clamp(1.7rem, 3vw, 2.5rem);
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 14px;
+        line-height: 1.25;
+    }
+
+    .edelweiss-wp-widget .section-header p {
+        font-size: 0.95rem;
+        color: var(--gray);
+        max-width: 560px;
+        margin: 0 auto;
+        line-height: 1.75;
+    }
+
+    .edelweiss-wp-widget .fade-up {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .edelweiss-wp-widget .fade-up.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+    @keyframes float {
+
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(-18px) rotate(4deg);
+        }
+    }
+
+    @keyframes floatReverse {
+
+        0%,
+        100% {
+            transform: translateY(0) rotate(0deg);
+        }
+
+        50% {
+            transform: translateY(18px) rotate(-4deg);
+        }
+    }
+
+    @keyframes pulse {
+
+        0%,
+        100% {
+            transform: scale(1);
+        }
+
+        50% {
+            transform: scale(1.06);
+        }
+    }
+
+    @keyframes heroFloat {
+
+        0%,
+        100% {
+            transform: translateY(0);
+        }
+
+        50% {
+            transform: translateY(-14px);
+        }
+    }
+
+    .edelweiss-wp-widget .btn-primary {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--navy);
+        color: var(--white);
+        padding: 13px 28px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        transition: var(--trans);
+        white-space: nowrap;
+    }
+
+    .edelweiss-wp-widget .btn-primary:hover {
+        background: var(--navy-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 30px rgba(10, 63, 92, 0.35);
+    }
+
+    .edelweiss-wp-widget .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--navy);
+        padding: 12px 26px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.9rem;
+        border: 2.5px solid var(--navy);
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .btn-outline:hover {
+        background: var(--navy);
+        color: var(--white);
+        transform: translateY(-3px);
+    }
+
+    .edelweiss-wp-widget .btn-outline-white {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--white);
+        padding: 11px 24px;
+        border-radius: 30px;
+        font-weight: 600;
+        font-size: 0.88rem;
+        border: 2px solid rgba(255, 255, 255, 0.6);
+        transition: var(--trans);
+        margin-top: 22px;
+    }
+
+    .edelweiss-wp-widget .btn-outline-white:hover {
+        background: var(--yellow);
+        color: var(--navy);
+        border-color: var(--yellow);
+    }
+
+    .edelweiss-wp-widget .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 1000;
+        background: var(--white);
+        box-shadow: 0 2px 20px rgba(10, 63, 92, 0.1);
+        transition: box-shadow 0.3s;
+    }
+
+    .edelweiss-wp-widget .navbar.scrolled {
+        box-shadow: 0 4px 30px rgba(10, 63, 92, 0.2);
+    }
+
+    .edelweiss-wp-widget .nav-top {
+        background: var(--navy);
+        padding: 7px 5%;
+        text-align: center;
+        font-size: 0.76rem;
+        color: rgba(255, 255, 255, 0.8);
+        letter-spacing: 0.3px;
+    }
+
+    .edelweiss-wp-widget .nav-main-wrapper {
+        padding: 0 5%;
+    }
+
+    .edelweiss-wp-widget .nav-main {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 100%;
+        margin: 0 auto;
+        height: 72px;
+    }
+
+    .edelweiss-wp-widget .nav-logo img {
+        height: 46px;
+        width: auto;
+        object-fit: contain;
+    }
+
+    .edelweiss-wp-widget .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 30px;
+    }
+
+    .edelweiss-wp-widget .nav-links .nav-link {
+        font-size: 0.88rem;
+        font-weight: 500;
+        color: var(--gray-dark);
+        position: relative;
+        transition: color 0.3s;
+    }
+
+    .edelweiss-wp-widget .nav-links .nav-link::after {
+        content: '';
+        position: absolute;
+        bottom: -4px;
+        left: 0;
+        width: 0;
+        height: 2px;
+        background: var(--yellow);
+        transition: width 0.3s;
+    }
+
+    .edelweiss-wp-widget .nav-links .nav-link:hover,
+    .edelweiss-wp-widget .nav-links .nav-link.active {
+        color: var(--navy);
+    }
+
+    .edelweiss-wp-widget .nav-links .nav-link:hover::after,
+    .edelweiss-wp-widget .nav-links .nav-link.active::after {
+        width: 100%;
+    }
+
+    .edelweiss-wp-widget .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    .edelweiss-wp-widget .lang-toggle {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        font-size: 0.82rem;
+        color: var(--gray);
+    }
+
+    .edelweiss-wp-widget .lang-toggle .lang-active {
+        font-weight: 800;
+        color: var(--navy);
+    }
+
+    .edelweiss-wp-widget .nav-cta {
+        background: var(--yellow);
+        color: var(--navy);
+        padding: 9px 22px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: var(--trans);
+        white-space: nowrap;
+    }
+
+    .edelweiss-wp-widget .nav-cta:hover {
+        background: var(--navy);
+        color: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .edelweiss-wp-widget .hamburger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        cursor: pointer;
+        background: none;
+        border: none;
+        padding: 4px;
+    }
+
+    .edelweiss-wp-widget .hamburger span {
+        display: block;
+        width: 25px;
+        height: 3px;
+        background: var(--navy);
+        border-radius: 3px;
+        transition: 0.3s;
+    }
+
+    .edelweiss-wp-widget .hamburger.active span:nth-child(1) {
+        transform: rotate(45deg) translate(5px, 6px);
+    }
+
+    .edelweiss-wp-widget .hamburger.active span:nth-child(2) {
+        opacity: 0;
+    }
+
+    .edelweiss-wp-widget .hamburger.active span:nth-child(3) {
+        transform: rotate(-45deg) translate(5px, -6px);
+    }
+
+    .edelweiss-wp-widget .hero {
+        min-height: 100vh;
+        background: linear-gradient(135deg, #E8F4FD 0%, #FFF9E6 45%, #F0F7FF 100%);
+        display: flex;
+        align-items: center;
+        padding: 120px 5% 60px;
+        position: relative;
+        overflow: hidden;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .shape {
+        position: absolute;
+        pointer-events: none;
+        animation: float 6s ease-in-out infinite;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s1 {
+        width: 90px;
+        height: 90px;
+        background: var(--yellow);
+        border-radius: 50%;
+        opacity: 0.18;
+        top: 12%;
+        left: 3%;
+        animation-delay: 0s;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s2 {
+        width: 55px;
+        height: 55px;
+        background: var(--navy);
+        border-radius: 50%;
+        opacity: 0.12;
+        top: 22%;
+        right: 8%;
+        animation-delay: 1s;
+        animation-name: floatReverse;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s3 {
+        width: 70px;
+        height: 70px;
+        border: 8px solid var(--yellow);
+        border-radius: 50%;
+        opacity: 0.28;
+        bottom: 25%;
+        left: 6%;
+        animation-delay: 2s;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s4 {
+        width: 50px;
+        height: 50px;
+        border: 6px solid var(--navy);
+        border-radius: 50%;
+        opacity: 0.15;
+        top: 55%;
+        right: 12%;
+        animation-delay: 1.5s;
+        animation-name: floatReverse;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s5 {
+        width: 0;
+        height: 0;
+        border-left: 35px solid transparent;
+        border-right: 35px solid transparent;
+        border-bottom: 60px solid var(--yellow);
+        opacity: 0.22;
+        top: 35%;
+        left: 14%;
+        animation-delay: 0.5s;
+        border-radius: 0;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s6 {
+        width: 0;
+        height: 0;
+        border-left: 25px solid transparent;
+        border-right: 25px solid transparent;
+        border-bottom: 45px solid var(--navy);
+        opacity: 0.12;
+        bottom: 18%;
+        right: 6%;
+        animation-delay: 2.5s;
+        border-radius: 0;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s7 {
+        width: 12px;
+        height: 12px;
+        background: var(--yellow);
+        border-radius: 50%;
+        opacity: 0.5;
+        top: 45%;
+        left: 22%;
+        animation-delay: 3s;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s8 {
+        width: 8px;
+        height: 8px;
+        background: var(--navy);
+        border-radius: 50%;
+        opacity: 0.4;
+        top: 30%;
+        right: 22%;
+        animation-delay: 0.8s;
+    }
+
+    .edelweiss-wp-widget .hero-shapes .s9 {
+        width: 60px;
+        height: 60px;
+        background: rgba(244, 195, 36, 0.2);
+        border-radius: 50%;
+        bottom: 10%;
+        left: 30%;
+        animation: pulse 5s ease-in-out infinite;
+        animation-delay: 1s;
+    }
+
+    .edelweiss-wp-widget .hero-container {
+        max-width: 1200px;
+        margin: 0 auto;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        gap: 40px;
+    }
+
+    .edelweiss-wp-widget .hero-text {
+        flex: 1.1;
+        z-index: 2;
+    }
+
+    .edelweiss-wp-widget .hero-badge {
+        display: inline-block;
+        background: var(--yellow);
+        color: var(--navy);
+        padding: 7px 20px;
+        border-radius: 25px;
+        font-size: 0.78rem;
+        font-weight: 800;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        margin-bottom: 20px;
+    }
+
+    .edelweiss-wp-widget .hero-text h1 {
+        font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+        font-weight: 900;
+        color: var(--navy);
+        line-height: 1.1;
+        margin-bottom: 20px;
+        text-transform: uppercase;
+    }
+
+    .edelweiss-wp-widget .hero-text h1 span {
+        color: var(--yellow-dark);
+    }
+
+    .edelweiss-wp-widget .hero-text p {
+        font-size: 1rem;
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 32px;
+        max-width: 460px;
+    }
+
+    .edelweiss-wp-widget .hero-btns {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-bottom: 38px;
+    }
+
+    .edelweiss-wp-widget .hero-stats {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+    }
+
+    .edelweiss-wp-widget .hero-stat {
+        text-align: center;
+    }
+
+    .edelweiss-wp-widget .hero-stat .count-num {
+        font-size: 2rem;
+        font-weight: 900;
+        color: var(--navy);
+        display: inline;
+    }
+
+    .edelweiss-wp-widget .hero-stat .lbl {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--gray);
+        font-weight: 500;
+        margin-top: 2px;
+    }
+
+    .edelweiss-wp-widget .hero-stat-divider {
+        width: 1px;
+        height: 40px;
+        background: rgba(10, 63, 92, 0.2);
+    }
+
+    .edelweiss-wp-widget .hero-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        z-index: 2;
+    }
+
+    .edelweiss-wp-widget .hero-image img {
+        max-height: 520px;
+        width: 100%;
+        object-fit: contain;
+        animation: heroFloat 4s ease-in-out infinite;
+        filter: drop-shadow(0 20px 40px rgba(10, 63, 92, 0.12));
+    }
+
+    .edelweiss-wp-widget .page-section-label {
+        text-align: center;
+        padding: 60px 5% 10px;
+    }
+
+    .edelweiss-wp-widget .page-section-label h2 {
+        font-size: clamp(1.5rem, 2.5vw, 2rem);
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 12px;
+    }
+
+    .edelweiss-wp-widget .title-divider {
+        width: 80px;
+        height: 4px;
+        background: var(--yellow);
+        border-radius: 3px;
+        margin: 0 auto;
+    }
+
+    .edelweiss-wp-widget .about {
+        padding: 60px 0 80px;
+        background: var(--white);
+    }
+
+    .edelweiss-wp-widget .about-container {
+        display: flex;
+        align-items: center;
+        gap: 70px;
+    }
+
+    .edelweiss-wp-widget .about-image-col {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .edelweiss-wp-widget .about-img-wrapper {
+        position: relative;
+    }
+
+    .edelweiss-wp-widget .about-img-wrapper img {
+        width: 100%;
+        border-radius: var(--radius-lg);
+        box-shadow: var(--shadow-lg);
+        object-fit: cover;
+        height: 380px;
+    }
+
+    .edelweiss-wp-widget .about-badge-float {
+        position: absolute;
+        bottom: -20px;
+        right: -20px;
+        background: var(--yellow);
+        color: var(--navy);
+        padding: 18px 22px;
+        border-radius: var(--radius-md);
+        text-align: center;
+        box-shadow: 0 10px 30px rgba(244, 195, 36, 0.45);
+        z-index: 1;
+    }
+
+    .edelweiss-wp-widget .about-badge-float .big {
+        display: block;
+        font-size: 1.9rem;
+        font-weight: 900;
+        line-height: 1;
+    }
+
+    .edelweiss-wp-widget .about-badge-float .small {
+        font-size: 0.72rem;
+        font-weight: 600;
+    }
+
+    .edelweiss-wp-widget .about-deco {
+        position: absolute;
+        top: -16px;
+        left: -16px;
+        width: 100%;
+        height: 100%;
+        border: 4px solid var(--yellow);
+        border-radius: var(--radius-lg);
+        opacity: 0.3;
+        z-index: -1;
+    }
+
+    .edelweiss-wp-widget .about-content {
+        flex: 1.1;
+        min-width: 0;
+    }
+
+    .edelweiss-wp-widget .about-content h2 {
+        font-size: clamp(1.4rem, 2.2vw, 2rem);
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 18px;
+        line-height: 1.3;
+    }
+
+    .edelweiss-wp-widget .about-content p {
+        font-size: 0.95rem;
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 16px;
+        text-align: justify;
+    }
+
+    .edelweiss-wp-widget .about-features {
+        margin-top: 28px;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .edelweiss-wp-widget .feature-item {
+        display: flex;
+        align-items: flex-start;
+        gap: 16px;
+    }
+
+    .edelweiss-wp-widget .feature-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 14px;
+        background: rgba(10, 63, 92, 0.07);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.3rem;
+        flex-shrink: 0;
+    }
+
+    .edelweiss-wp-widget .feature-text h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 3px;
+    }
+
+    .edelweiss-wp-widget .feature-text p {
+        font-size: 0.85rem;
+        color: var(--gray);
+        margin: 0;
+        line-height: 1.5;
+    }
+
+    .edelweiss-wp-widget .curriculum {
+        padding: 80px 0;
+        background: var(--gray-bg);
+    }
+
+    .edelweiss-wp-widget .curriculum-layout {
+        display: flex;
+        align-items: center;
+        gap: 70px;
+    }
+
+    .edelweiss-wp-widget .curriculum-text {
+        flex: 1.1;
+        min-width: 0;
+    }
+
+    .edelweiss-wp-widget .curriculum-text h2 {
+        font-size: clamp(1.4rem, 2.2vw, 2rem);
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 16px;
+        line-height: 1.3;
+    }
+
+    .edelweiss-wp-widget .curriculum-text>p {
+        font-size: 0.95rem;
+        color: var(--gray);
+        line-height: 1.8;
+        margin-bottom: 22px;
+    }
+
+    .edelweiss-wp-widget .curriculum-list {
+        list-style: none;
+        margin-bottom: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+    }
+
+    .edelweiss-wp-widget .curriculum-list li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 0.95rem;
+        color: var(--gray-dark);
+        font-weight: 500;
+    }
+
+    .edelweiss-wp-widget .check-icon {
+        width: 22px;
+        height: 22px;
+        color: var(--yellow-dark);
+        flex-shrink: 0;
+    }
+
+    .edelweiss-wp-widget .curriculum-note {
+        font-size: 0.88rem;
+        color: var(--gray);
+        line-height: 1.7;
+        font-style: italic;
+    }
+
+    .edelweiss-wp-widget .curriculum-image {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .edelweiss-wp-widget .curriculum-img-wrapper {
+        position: relative;
+        width: 360px;
+        height: 360px;
+    }
+
+    .edelweiss-wp-widget .curriculum-img-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 50%;
+        box-shadow: var(--shadow-lg);
+        border: 8px solid var(--white);
+    }
+
+    .edelweiss-wp-widget .curriculum-img-wrapper::before {
+        content: '';
+        position: absolute;
+        inset: -12px;
+        border-radius: 50%;
+        border: 4px dashed var(--yellow);
+        opacity: 0.5;
+        animation: float 8s ease-in-out infinite;
+    }
+
+    .edelweiss-wp-widget .grade-levels {
+        padding: 70px 5%;
+        background: var(--white);
+    }
+
+    .edelweiss-wp-widget .grade-container {
+        max-width: 950px;
+        margin: 0 auto;
+    }
+
+    .edelweiss-wp-widget .grade-buttons {
+        display: flex;
+        justify-content: center;
+        gap: 24px;
+        margin-bottom: 40px;
+        flex-wrap: wrap;
+    }
+
+    .edelweiss-wp-widget .grade-btn {
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        font-weight: 800;
+        font-size: 1.05rem;
+        border: 5px solid var(--white);
+        cursor: pointer;
+        transition: var(--trans);
+        line-height: 1.4;
+        text-align: center;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    .edelweiss-wp-widget .grade-btn small {
+        display: block;
+        font-size: 0.7rem;
+        font-weight: 500;
+        opacity: 0.85;
+        margin-top: 2px;
+    }
+
+    .edelweiss-wp-widget .grade-btn:hover,
+    .edelweiss-wp-widget .grade-btn.active {
+        transform: translateY(-6px) scale(1.06);
+        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-7 {
+        background: var(--yellow);
+        color: var(--navy);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-8 {
+        background: var(--navy);
+        color: var(--white);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-9 {
+        background: var(--teal);
+        color: var(--white);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-7:hover,
+    .edelweiss-wp-widget .grade-btn.grade-7.active {
+        box-shadow: 0 16px 40px rgba(244, 195, 36, 0.5);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-8:hover,
+    .edelweiss-wp-widget .grade-btn.grade-8.active {
+        box-shadow: 0 16px 40px rgba(10, 63, 92, 0.45);
+    }
+
+    .edelweiss-wp-widget .grade-btn.grade-9:hover,
+    .edelweiss-wp-widget .grade-btn.grade-9.active {
+        box-shadow: 0 16px 40px rgba(26, 127, 161, 0.45);
+    }
+
+    .edelweiss-wp-widget .grade-content {
+        display: none;
+        animation: fadeIn 0.4s ease;
+    }
+
+    .edelweiss-wp-widget .grade-content.active {
+        display: block;
+    }
+
+    @keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    .edelweiss-wp-widget .grade-info {
+        background: var(--gray-bg);
+        border-radius: var(--radius-lg);
+        padding: 40px;
+        display: flex;
+        gap: 50px;
+        align-items: flex-start;
+        border: 2px solid var(--gray-light);
+    }
+
+    .edelweiss-wp-widget .grade-info-text {
+        flex: 1;
+    }
+
+    .edelweiss-wp-widget .grade-info-text h3 {
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: var(--navy);
+        margin-bottom: 14px;
+    }
+
+    .edelweiss-wp-widget .grade-info-text p {
+        font-size: 0.93rem;
+        color: var(--gray);
+        line-height: 1.8;
+    }
+
+    .edelweiss-wp-widget .grade-subjects {
+        flex: 1;
+    }
+
+    .edelweiss-wp-widget .grade-subjects h4 {
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 14px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .edelweiss-wp-widget .subject-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .edelweiss-wp-widget .subject-tag {
+        display: inline-block;
+        padding: 5px 14px;
+        background: var(--navy);
+        color: var(--white);
+        border-radius: 20px;
+        font-size: 0.78rem;
+        font-weight: 600;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .subject-tag:hover {
+        background: var(--yellow);
+        color: var(--navy);
+        cursor: default;
+    }
+
+    .edelweiss-wp-widget .facilities {
+        background: var(--navy);
+        clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%);
+        padding: 110px 5% 80px;
+        margin-top: -2px;
+    }
+
+    .edelweiss-wp-widget .facilities-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        align-items: flex-start;
+        gap: 50px;
+    }
+
+    .edelweiss-wp-widget .facilities-header-col {
+        flex: 0 0 280px;
+        color: #ffffff !important;
+        padding-top: 20px;
+    }
+
+    .edelweiss-wp-widget .facilities-header-col h2 {
+        font-size: 2.2rem;
+        font-weight: 900;
+        color: #ffffff !important;
+        margin-bottom: 14px;
+    }
+
+    .edelweiss-wp-widget .fac-divider {
+        width: 50px;
+        height: 4px;
+        background: var(--yellow);
+        border-radius: 3px;
+        margin-bottom: 18px;
+    }
+
+    .edelweiss-wp-widget .facilities-header-col p {
+        font-size: 0.9rem;
+        color: #ffffff !important;
+        line-height: 1.8;
+    }
+
+    .edelweiss-wp-widget .facilities-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+    }
+
+    .edelweiss-wp-widget .facility-card {
+        position: relative;
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        cursor: pointer;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+    }
+
+    .edelweiss-wp-widget .facility-card img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+
+    .edelweiss-wp-widget .facility-card:hover img {
+        transform: scale(1.08);
+    }
+
+    .edelweiss-wp-widget .facility-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        background: linear-gradient(transparent, rgba(10, 63, 92, 0.92));
+        padding: 22px 16px 16px;
+        color: #ffffff !important;
+        transform: translateY(4px);
+        transition: transform 0.3s;
+    }
+
+    .edelweiss-wp-widget .facility-card:hover .facility-overlay {
+        transform: translateY(0);
+    }
+
+    .edelweiss-wp-widget .facility-overlay h4 {
+        font-size: 0.95rem;
+        font-weight: 700;
+        margin-bottom: 4px;
+    }
+
+    .edelweiss-wp-widget .facility-overlay p {
+        font-size: 0.78rem;
+        opacity: 0.82;
+    }
+
+    .edelweiss-wp-widget .testimonials {
+        background: var(--navy-dark);
+        padding: 80px 5%;
+        margin-top: -2px;
+    }
+
+    .edelweiss-wp-widget .testi-wrapper {
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+
+    .edelweiss-wp-widget .testimonials .section-header h2 {
+        color: var(--white);
+    }
+
+    .edelweiss-wp-widget .testimonials .section-header p {
+        color: rgba(255, 255, 255, 0.75) !important;
+    }
+
+    .edelweiss-wp-widget .testi-title {
+        font-size: clamp(1.7rem, 3vw, 2.4rem);
+        font-weight: 800;
+        color: var(--white);
+        margin-bottom: 12px;
+    }
+
+    .edelweiss-wp-widget .testi-sub {
+        font-size: 0.95rem;
+        color: rgba(255, 255, 255, 0.65);
+        max-width: 500px;
+        margin: 0 auto;
+    }
+
+    .edelweiss-wp-widget .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 22px;
+        margin-top: 50px;
+    }
+
+    .edelweiss-wp-widget .testi-card {
+        background: rgba(255, 255, 255, 0.07);
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: var(--radius-lg);
+        padding: 28px;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .testi-card:hover {
+        background: rgba(255, 255, 255, 0.12);
+        transform: translateY(-5px);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    .edelweiss-wp-widget .testi-stars {
+        color: var(--yellow);
+        font-size: 1rem;
+        margin-bottom: 14px;
+        letter-spacing: 2px;
+    }
+
+    .edelweiss-wp-widget .testi-text {
+        font-size: 0.9rem;
+        color: rgba(255, 255, 255, 0.88);
+        line-height: 1.8;
+        font-style: italic;
+        margin-bottom: 20px;
+    }
+
+    .edelweiss-wp-widget .testi-author {
+        display: flex;
+        align-items: center;
+        gap: 13px;
+        margin-bottom: 18px;
+    }
+
+    .edelweiss-wp-widget .testi-author img {
+        width: 52px;
+        height: 52px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 3px solid var(--yellow);
+        flex-shrink: 0;
+    }
+
+    .edelweiss-wp-widget .testi-author-info .name {
+        display: block;
+        font-weight: 700;
+        color: var(--white);
+        font-size: 0.92rem;
+    }
+
+    .edelweiss-wp-widget .testi-author-info .role {
+        display: block;
+        font-size: 0.78rem;
+        color: rgba(255, 255, 255, 0.55);
+        margin-top: 2px;
+    }
+
+    .edelweiss-wp-widget .testi-video-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: var(--yellow);
+        color: var(--navy);
+        border: none;
+        padding: 8px 18px;
+        border-radius: 20px;
+        font-weight: 700;
+        font-size: 0.82rem;
+        cursor: pointer;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .testi-video-btn:hover {
+        background: var(--white);
+        transform: translateY(-2px);
+    }
+
+    .edelweiss-wp-widget .enrollment-cta {
+        padding: 0 5%;
+        transform: translateY(-5px);
+        position: relative;
+        z-index: 5;
+    }
+
+    .edelweiss-wp-widget .cta-inner {
+        max-width: 1100px;
+        margin: 0 auto;
+        border-radius: var(--radius-xl);
+        overflow: hidden;
+        position: relative;
+        min-height: 320px;
+        display: flex;
+        align-items: center;
+        box-shadow: var(--shadow-lg);
+    }
+
+    .edelweiss-wp-widget .cta-bg-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 0;
+    }
+
+    .edelweiss-wp-widget .cta-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(90deg, rgba(10, 63, 92, 0.88) 0%, rgba(10, 63, 92, 0.3) 100%);
+        z-index: 1;
+    }
+
+    .edelweiss-wp-widget .cta-box {
+        position: relative;
+        z-index: 2;
+        background: rgba(244, 195, 36, 0.97);
+        padding: 38px 42px;
+        border-radius: var(--radius-lg);
+        max-width: 360px;
+        margin-left: 50px;
+        box-shadow: 0 14px 40px rgba(244, 195, 36, 0.5);
+    }
+
+    .edelweiss-wp-widget .cta-box h3 {
+        font-size: 1.6rem;
+        font-weight: 900;
+        color: var(--navy);
+        margin-bottom: 10px;
+    }
+
+    .edelweiss-wp-widget .cta-box p {
+        font-size: 0.9rem;
+        color: var(--navy-mid);
+        line-height: 1.7;
+        margin-bottom: 22px;
+    }
+
+    .edelweiss-wp-widget .btn-enroll {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--navy);
+        color: var(--white);
+        padding: 13px 28px;
+        border-radius: 30px;
+        font-weight: 700;
+        font-size: 0.95rem;
+        transition: var(--trans);
+        width: 100%;
+        justify-content: center;
+    }
+
+    .edelweiss-wp-widget .btn-enroll:hover {
+        background: var(--navy-dark);
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(10, 63, 92, 0.4);
+    }
+
+    .edelweiss-wp-widget .faq {
+        padding: 80px 0;
+        background: var(--white);
+    }
+
+    .edelweiss-wp-widget .faq-container {
+        max-width: 1000px;
+    }
+
+    .edelweiss-wp-widget .faq-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+    }
+
+    .edelweiss-wp-widget .faq-item {
+        background: var(--gray-bg);
+        border-radius: var(--radius-md);
+        overflow: hidden;
+        border: 2px solid transparent;
+        transition: border-color 0.3s;
+    }
+
+    .edelweiss-wp-widget .faq-item.open {
+        border-color: var(--yellow);
+    }
+
+    .edelweiss-wp-widget .faq-question {
+        padding: 20px 22px;
+        cursor: pointer;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        color: var(--navy);
+        user-select: none;
+    }
+
+    .edelweiss-wp-widget .faq-icon {
+        font-size: 1.4rem;
+        color: var(--navy);
+        transition: transform 0.3s;
+        line-height: 1;
+        flex-shrink: 0;
+    }
+
+    .edelweiss-wp-widget .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+        color: var(--yellow-dark);
+    }
+
+    .edelweiss-wp-widget .faq-answer {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+    }
+
+    .edelweiss-wp-widget .faq-answer-inner {
+        padding: 0 22px 20px;
+        font-size: 0.88rem;
+        color: var(--gray);
+        line-height: 1.75;
+    }
+
+    .edelweiss-wp-widget .faq-item.open .faq-answer {
+        max-height: 200px;
+    }
+
+    .edelweiss-wp-widget .news {
+        padding: 80px 0;
+        background: var(--gray-bg);
+    }
+
+    .edelweiss-wp-widget .news-container {
+        max-width: 1200px;
+    }
+
+    .edelweiss-wp-widget .news-slider-wrapper {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .edelweiss-wp-widget .news-arrow {
+        width: 46px;
+        height: 46px;
+        border-radius: 50%;
+        background: var(--white);
+        border: 2px solid var(--gray-light);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        flex-shrink: 0;
+        color: var(--navy);
+        transition: var(--trans);
+        box-shadow: var(--shadow-sm);
+    }
+
+    .edelweiss-wp-widget .news-arrow:hover {
+        background: var(--navy);
+        color: var(--white);
+        border-color: var(--navy);
+        transform: scale(1.08);
+    }
+
+    .edelweiss-wp-widget .news-grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 26px;
+    }
+
+    .edelweiss-wp-widget .news-card {
+        background: var(--white);
+        border-radius: var(--radius-lg);
+        overflow: hidden;
+        box-shadow: var(--shadow-sm);
+        transition: var(--trans);
+        display: flex;
+        flex-direction: column;
+    }
+
+    .edelweiss-wp-widget .news-card:hover {
+        transform: translateY(-8px);
+        box-shadow: var(--shadow-lg);
+    }
+
+    .edelweiss-wp-widget .news-card>img {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+    }
+
+    .edelweiss-wp-widget .news-card-body {
+        padding: 24px;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+
+    .edelweiss-wp-widget .news-date {
+        font-size: 0.8rem;
+        color: var(--yellow-dark);
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .edelweiss-wp-widget .news-card-body h3 {
+        font-size: 1.05rem;
+        font-weight: 700;
+        color: var(--navy);
+        margin-bottom: 10px;
+        line-height: 1.45;
+    }
+
+    .edelweiss-wp-widget .news-card-body p {
+        font-size: 0.88rem;
+        color: var(--gray);
+        line-height: 1.7;
+        margin-bottom: 18px;
+        flex: 1;
+    }
+
+    .edelweiss-wp-widget .news-card-body a {
+        display: inline-block;
+        background: var(--navy);
+        color: var(--white);
+        padding: 9px 22px;
+        border-radius: 25px;
+        font-weight: 700;
+        font-size: 0.85rem;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .news-card-body a:hover {
+        background: var(--yellow);
+        color: var(--navy);
+        transform: translateY(-2px);
+    }
+
+    .edelweiss-wp-widget footer {
+        background: var(--navy-dark);
+        color: rgba(255, 255, 255, 0.75) !important;
+        border-top: 5px solid var(--yellow);
+    }
+
+    .edelweiss-wp-widget .footer-inner {
+        padding: 60px 5% 30px;
+    }
+
+    .edelweiss-wp-widget .footer-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 2fr 1.2fr 1fr 1.4fr;
+        gap: 45px;
+        padding-bottom: 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .edelweiss-wp-widget .footer-brand {
+        min-width: 0;
+    }
+
+    .edelweiss-wp-widget .footer-logo {
+        height: 46px;
+        width: auto;
+        margin-bottom: 18px;
+        filter: brightness(0) invert(1);
+        opacity: 0.9;
+    }
+
+    .edelweiss-wp-widget .footer-brand p {
+        font-size: 0.87rem;
+        line-height: 1.8;
+        color: rgba(255, 255, 255, 0.6);
+        margin-bottom: 22px;
+    }
+
+    .edelweiss-wp-widget .footer-social {
+        display: flex;
+        gap: 10px;
+    }
+
+    .edelweiss-wp-widget .footer-social a {
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.75) !important;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .footer-social a:hover {
+        background: var(--yellow);
+        color: var(--navy);
+        transform: translateY(-3px);
+    }
+
+    .edelweiss-wp-widget .footer-col {
+        text-align: left !important;
+    }
+
+    .edelweiss-wp-widget .footer-col h4 {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: var(--white);
+        margin-bottom: 18px;
+        letter-spacing: 0.5px;
+    }
+
+    .edelweiss-wp-widget .footer-col ul {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .edelweiss-wp-widget .footer-col ul li a {
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        transition: color 0.3s;
+    }
+
+    .edelweiss-wp-widget .footer-col ul li a:hover {
+        color: var(--yellow);
+    }
+
+    .edelweiss-wp-widget .footer-col address {
+        font-style: normal;
+        font-size: 0.85rem;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 2;
+    }
+
+    .edelweiss-wp-widget .ft-accent {
+        color: var(--yellow);
+    }
+
+    .edelweiss-wp-widget .hours-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin: 0 0 6px 0;
+        padding: 0;
+    }
+
+    .edelweiss-wp-widget .hours-list li {
+        font-size: 0.84rem;
+        color: rgba(255, 255, 255, 0.6);
+    }
+
+    .edelweiss-wp-widget .newsletter-sub {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 10px;
+    }
+
+    .edelweiss-wp-widget .newsletter-form {
+        display: flex;
+        gap: 8px;
+    }
+
+    .edelweiss-wp-widget .newsletter-form input {
+        flex: 1;
+        padding: 9px 14px;
+        border-radius: 22px;
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.08);
+        color: var(--white);
+        font-size: 0.82rem;
+        font-family: 'Poppins', sans-serif;
+        outline: none;
+        transition: border-color 0.3s;
+    }
+
+    .edelweiss-wp-widget .newsletter-form input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .edelweiss-wp-widget .newsletter-form input:focus {
+        border-color: var(--yellow);
+    }
+
+    .edelweiss-wp-widget .newsletter-form button {
+        background: var(--yellow);
+        color: var(--navy);
+        padding: 9px 18px;
+        border-radius: 22px;
+        border: none;
+        font-weight: 700;
+        font-size: 0.82rem;
+        font-family: 'Poppins', sans-serif;
+        cursor: pointer;
+        transition: var(--trans);
+    }
+
+    .edelweiss-wp-widget .newsletter-form button:hover {
+        background: var(--white);
+    }
+
+    .edelweiss-wp-widget .footer-bottom {
+        background: rgba(0, 0, 0, 0.2);
+        padding: 18px 5%;
+    }
+
+    .edelweiss-wp-widget .footer-bottom-inner {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .edelweiss-wp-widget .footer-bottom p {
+        font-size: 0.82rem;
+        color: rgba(255, 255, 255, 0.45);
+    }
+
+    @media (max-width: 1024px) {
+        .edelweiss-wp-widget .about-container {
+            gap: 45px;
+        }
+
+        .edelweiss-wp-widget .curriculum-layout {
+            gap: 45px;
+        }
+
+        .edelweiss-wp-widget .curriculum-img-wrapper {
+            width: 300px;
+            height: 300px;
+        }
+
+        .edelweiss-wp-widget .facilities-inner {
+            flex-direction: column;
+        }
+
+        .edelweiss-wp-widget .facilities-header-col {
+            flex: none;
+            padding-top: 0;
+        }
+
+        .edelweiss-wp-widget .facilities-grid {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .edelweiss-wp-widget .footer-grid {
+            grid-template-columns: 1fr 1fr;
+            gap: 35px;
+        }
+    }
+
+    @media (max-width: 900px) {
+
+        .edelweiss-wp-widget .nav-links,
+        .edelweiss-wp-widget .nav-right {
+            display: none;
+        }
+
+        .edelweiss-wp-widget .hamburger {
+            display: flex;
+        }
+
+        .edelweiss-wp-widget .nav-links.open {
+            display: flex;
+            flex-direction: column;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            background: var(--white);
+            padding: 20px 5%;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            gap: 16px;
+            z-index: 999;
+        }
+
+        .edelweiss-wp-widget .nav-links.open~.nav-right {
+            display: flex;
+            padding: 0 5% 16px;
+            background: var(--white);
+        }
+
+        .edelweiss-wp-widget .hero {
+            padding: 110px 5% 50px;
+        }
+
+        .edelweiss-wp-widget .hero-container {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .edelweiss-wp-widget .hero-image {
+            order: -1;
+        }
+
+        .edelweiss-wp-widget .hero-image img {
+            max-height: 320px;
+        }
+
+        .edelweiss-wp-widget .hero-text p {
+            max-width: 100%;
+        }
+
+        .edelweiss-wp-widget .hero-btns {
+            justify-content: center;
+        }
+
+        .edelweiss-wp-widget .hero-stats {
+            justify-content: center;
+        }
+
+        .edelweiss-wp-widget .about-container {
+            flex-direction: column;
+        }
+
+        .edelweiss-wp-widget .about-badge-float {
+            right: 10px;
+            bottom: -15px;
+        }
+
+        .edelweiss-wp-widget .curriculum-layout {
+            flex-direction: column-reverse;
+        }
+
+        .edelweiss-wp-widget .curriculum-img-wrapper {
+            width: 260px;
+            height: 260px;
+        }
+
+        .edelweiss-wp-widget .grade-info {
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .edelweiss-wp-widget .facilities {
+            clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+            padding-top: 80px;
+        }
+
+        .edelweiss-wp-widget .facilities-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .edelweiss-wp-widget .testi-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .edelweiss-wp-widget .cta-box {
+            margin-left: 20px;
+            margin-right: 20px;
+            max-width: 100%;
+        }
+
+        .edelweiss-wp-widget .faq-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .edelweiss-wp-widget .news-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .edelweiss-wp-widget .news-arrow {
+            display: none;
+        }
+    }
+
+    @media (max-width: 600px) {
+        .edelweiss-wp-widget .nav-top {
+            display: none;
+        }
+
+        .edelweiss-wp-widget .hero-text h1 {
+            font-size: 2rem;
+        }
+
+        .edelweiss-wp-widget .grade-btn {
+            width: 120px;
+            height: 120px;
+            font-size: 0.9rem;
+        }
+
+        .edelweiss-wp-widget .footer-grid {
+            grid-template-columns: 1fr;
+        }
+
+        .edelweiss-wp-widget .footer-bottom-inner {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .edelweiss-wp-widget .cta-inner {
+            min-height: 400px;
+        }
+
+        .edelweiss-wp-widget .cta-box {
+            margin: 20px;
+            padding: 28px 24px;
+        }
+    }
+</style>
+
+<div class="edelweiss-wp-widget">
+    saat paste ke page builder
+    -->
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>SMP Edelweiss School — Pendidikan Menengah Pertama Terbaik</title>
+        <meta name="description"
+            content="SMP Edelweiss School — Sekolah Menengah Pertama dengan kurikulum terpadu yang mengembangkan karakter, akademik, dan potensi siswa secara menyeluruh.">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap"
+            rel="stylesheet">
+        <style>
+            /* =============================================================
+   SMP EDELWEISS SCHOOL — Main Stylesheet
+   Brand Colors: Navy #0A3F5C | Yellow #F4C324
+   Font: Poppins (Google Fonts)
+============================================================= */
+
+            @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  CSS VARIABLES                                              */
+            /* ─────────────────────────────────────────────────────────── */
+            :root {
+                --navy: #0A3F5C;
+                --navy-dark: #072B40;
+                --navy-mid: #155478;
+                --navy-light: #1a6a96;
+                --yellow: #F4C324;
+                --yellow-dark: #D4A814;
+                --yellow-bg: #FFF8E1;
+                --teal: #1a7fa1;
+                --white: #ffffff;
+                --gray-bg: #F5F7FA;
+                --gray-light: #EEF1F5;
+                --gray: #6B7280;
+                --gray-dark: #374151;
+                --text: #1F2937;
+                --radius-sm: 8px;
+                --radius-md: 16px;
+                --radius-lg: 24px;
+                --radius-xl: 32px;
+                --shadow-sm: 0 2px 10px rgba(10, 63, 92, 0.08);
+                --shadow-md: 0 8px 30px rgba(10, 63, 92, 0.12);
+                --shadow-lg: 0 20px 60px rgba(10, 63, 92, 0.16);
+                --trans: all 0.3s ease;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  RESET & BASE                                               */
+            /* ─────────────────────────────────────────────────────────── */
+            *,
+            *::before,
+            *::after {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html {
+                scroll-behavior: smooth;
+                font-size: 16px;
+            }
+
+            body {
+                font-family: 'Poppins', sans-serif;
+                color: var(--text);
+                background: var(--white);
+                overflow-x: hidden;
+                line-height: 1.6;
+            }
+
+            img {
+                max-width: 100%;
+                height: auto;
+                display: block;
+            }
+
+            a {
+                text-decoration: none;
+                color: inherit;
+            }
+
+            ul {
+                list-style: none;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  UTILITY CLASSES                                            */
+            /* ─────────────────────────────────────────────────────────── */
+            .section-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 0 5%;
+            }
+
+            .section-header {
+                text-align: center;
+                margin-bottom: 50px;
+            }
+
+            .section-label {
+                display: inline-block;
+                background: rgba(10, 63, 92, 0.08);
+                color: var(--navy);
+                padding: 5px 18px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+            }
+
+            .section-label-light {
+                display: inline-block;
+                background: rgba(255, 255, 255, 0.15);
+                color: var(--yellow);
+                padding: 5px 18px;
+                border-radius: 20px;
+                font-size: 0.75rem;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+                margin-bottom: 12px;
+            }
+
+            .section-header h2 {
+                font-size: clamp(1.7rem, 3vw, 2.5rem);
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 14px;
+                line-height: 1.25;
+            }
+
+            .section-header p {
+                font-size: 0.95rem;
+                color: var(--gray);
+                max-width: 560px;
+                margin: 0 auto;
+                line-height: 1.75;
+            }
+
+            /* Fade-up animation */
+            .fade-up {
+                opacity: 0;
+                transform: translateY(30px);
+                transition: opacity 0.6s ease, transform 0.6s ease;
+            }
+
+            .fade-up.visible {
+                opacity: 1;
+                transform: translateY(0);
+            }
+
+            /* Floating animation */
+            @keyframes float {
+
+                0%,
+                100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+
+                50% {
+                    transform: translateY(-18px) rotate(4deg);
+                }
+            }
+
+            @keyframes floatReverse {
+
+                0%,
+                100% {
+                    transform: translateY(0) rotate(0deg);
+                }
+
+                50% {
+                    transform: translateY(18px) rotate(-4deg);
+                }
+            }
+
+            @keyframes pulse {
+
+                0%,
+                100% {
+                    transform: scale(1);
+                }
+
+                50% {
+                    transform: scale(1.06);
+                }
+            }
+
+            @keyframes heroFloat {
+
+                0%,
+                100% {
+                    transform: translateY(0);
+                }
+
+                50% {
+                    transform: translateY(-14px);
+                }
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  BUTTONS                                                    */
+            /* ─────────────────────────────────────────────────────────── */
+            .btn-primary {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--navy);
+                color: var(--white);
+                padding: 13px 28px;
+                border-radius: 30px;
+                font-weight: 700;
+                font-size: 0.9rem;
+                transition: var(--trans);
+                white-space: nowrap;
+            }
+
+            .btn-primary:hover {
+                background: var(--navy-dark);
+                transform: translateY(-3px);
+                box-shadow: 0 12px 30px rgba(10, 63, 92, 0.35);
+            }
+
+            .btn-outline {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: transparent;
+                color: var(--navy);
+                padding: 12px 26px;
+                border-radius: 30px;
+                font-weight: 700;
+                font-size: 0.9rem;
+                border: 2.5px solid var(--navy);
+                transition: var(--trans);
+            }
+
+            .btn-outline:hover {
+                background: var(--navy);
+                color: var(--white);
+                transform: translateY(-3px);
+            }
+
+            .btn-outline-white {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: transparent;
+                color: var(--white);
+                padding: 11px 24px;
+                border-radius: 30px;
+                font-weight: 600;
+                font-size: 0.88rem;
+                border: 2px solid rgba(255, 255, 255, 0.6);
+                transition: var(--trans);
+                margin-top: 22px;
+            }
+
+            .btn-outline-white:hover {
+                background: var(--yellow);
+                color: var(--navy);
+                border-color: var(--yellow);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  NAVBAR                                                     */
+            /* ─────────────────────────────────────────────────────────── */
+            .navbar {
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                z-index: 1000;
+                background: var(--white);
+                box-shadow: 0 2px 20px rgba(10, 63, 92, 0.1);
+                transition: box-shadow 0.3s;
+            }
+
+            .navbar.scrolled {
+                box-shadow: 0 4px 30px rgba(10, 63, 92, 0.2);
+            }
+
+            .nav-top {
+                background: var(--navy);
+                padding: 7px 5%;
+                text-align: center;
+                font-size: 0.76rem;
+                color: rgba(255, 255, 255, 0.8);
+                letter-spacing: 0.3px;
+            }
+
+            .nav-main-wrapper {
+                padding: 0 5%;
+            }
+
+            .nav-main {
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                max-width: 100%;
+                margin: 0 auto;
+                height: 72px;
+            }
+
+            .nav-logo img {
+                height: 46px;
+                width: auto;
+                object-fit: contain;
+            }
+
+            .nav-links {
+                display: flex;
+                align-items: center;
+                gap: 30px;
+            }
+
+            .nav-links .nav-link {
+                font-size: 0.88rem;
+                font-weight: 500;
+                color: var(--gray-dark);
+                position: relative;
+                transition: color 0.3s;
+            }
+
+            .nav-links .nav-link::after {
+                content: '';
+                position: absolute;
+                bottom: -4px;
+                left: 0;
+                width: 0;
+                height: 2px;
+                background: var(--yellow);
+                transition: width 0.3s;
+            }
+
+            .nav-links .nav-link:hover,
+            .nav-links .nav-link.active {
+                color: var(--navy);
+            }
+
+            .nav-links .nav-link:hover::after,
+            .nav-links .nav-link.active::after {
+                width: 100%;
+            }
+
+            .nav-right {
+                display: flex;
+                align-items: center;
+                gap: 18px;
+            }
+
+            .lang-toggle {
+                display: flex;
+                align-items: center;
+                gap: 5px;
+                font-size: 0.82rem;
+                color: var(--gray);
+            }
+
+            .lang-toggle .lang-active {
+                font-weight: 800;
+                color: var(--navy);
+            }
+
+            .nav-cta {
+                background: var(--yellow);
+                color: var(--navy);
+                padding: 9px 22px;
+                border-radius: 25px;
+                font-weight: 700;
+                font-size: 0.85rem;
+                transition: var(--trans);
+                white-space: nowrap;
+            }
+
+            .nav-cta:hover {
+                background: var(--navy);
+                color: var(--white);
+                transform: translateY(-2px);
+            }
+
+            .hamburger {
+                display: none;
+                flex-direction: column;
+                gap: 5px;
+                cursor: pointer;
+                background: none;
+                border: none;
+                padding: 4px;
+            }
+
+            .hamburger span {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background: var(--navy);
+                border-radius: 3px;
+                transition: 0.3s;
+            }
+
+            .hamburger.active span:nth-child(1) {
+                transform: rotate(45deg) translate(5px, 6px);
+            }
+
+            .hamburger.active span:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active span:nth-child(3) {
+                transform: rotate(-45deg) translate(5px, -6px);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  HERO SECTION                                               */
+            /* ─────────────────────────────────────────────────────────── */
+            .hero {
+                min-height: 100vh;
+                background: linear-gradient(135deg, #E8F4FD 0%, #FFF9E6 45%, #F0F7FF 100%);
+                display: flex;
+                align-items: center;
+                padding: 120px 5% 60px;
+                position: relative;
+                overflow: hidden;
+            }
+
+            /* Floating shape base */
+            .hero-shapes .shape {
+                position: absolute;
+                pointer-events: none;
+                animation: float 6s ease-in-out infinite;
+            }
+
+            /* Individual shapes */
+            .hero-shapes .s1 {
+                width: 90px;
+                height: 90px;
+                background: var(--yellow);
+                border-radius: 50%;
+                opacity: 0.18;
+                top: 12%;
+                left: 3%;
+                animation-delay: 0s;
+            }
+
+            .hero-shapes .s2 {
+                width: 55px;
+                height: 55px;
+                background: var(--navy);
+                border-radius: 50%;
+                opacity: 0.12;
+                top: 22%;
+                right: 8%;
+                animation-delay: 1s;
+                animation-name: floatReverse;
+            }
+
+            .hero-shapes .s3 {
+                width: 70px;
+                height: 70px;
+                border: 8px solid var(--yellow);
+                border-radius: 50%;
+                opacity: 0.28;
+                bottom: 25%;
+                left: 6%;
+                animation-delay: 2s;
+            }
+
+            .hero-shapes .s4 {
+                width: 50px;
+                height: 50px;
+                border: 6px solid var(--navy);
+                border-radius: 50%;
+                opacity: 0.15;
+                top: 55%;
+                right: 12%;
+                animation-delay: 1.5s;
+                animation-name: floatReverse;
+            }
+
+            .hero-shapes .s5 {
+                width: 0;
+                height: 0;
+                border-left: 35px solid transparent;
+                border-right: 35px solid transparent;
+                border-bottom: 60px solid var(--yellow);
+                opacity: 0.22;
+                top: 35%;
+                left: 14%;
+                animation-delay: 0.5s;
+                border-radius: 0;
+            }
+
+            .hero-shapes .s6 {
+                width: 0;
+                height: 0;
+                border-left: 25px solid transparent;
+                border-right: 25px solid transparent;
+                border-bottom: 45px solid var(--navy);
+                opacity: 0.12;
+                bottom: 18%;
+                right: 6%;
+                animation-delay: 2.5s;
+                border-radius: 0;
+            }
+
+            .hero-shapes .s7 {
+                width: 12px;
+                height: 12px;
+                background: var(--yellow);
+                border-radius: 50%;
+                opacity: 0.5;
+                top: 45%;
+                left: 22%;
+                animation-delay: 3s;
+            }
+
+            .hero-shapes .s8 {
+                width: 8px;
+                height: 8px;
+                background: var(--navy);
+                border-radius: 50%;
+                opacity: 0.4;
+                top: 30%;
+                right: 22%;
+                animation-delay: 0.8s;
+            }
+
+            .hero-shapes .s9 {
+                width: 60px;
+                height: 60px;
+                background: rgba(244, 195, 36, 0.2);
+                border-radius: 50%;
+                bottom: 10%;
+                left: 30%;
+                animation: pulse 5s ease-in-out infinite;
+                animation-delay: 1s;
+            }
+
+            .hero-container {
+                max-width: 1200px;
+                margin: 0 auto;
+                width: 100%;
+                display: flex;
+                align-items: center;
+                gap: 40px;
+            }
+
+            .hero-text {
+                flex: 1.1;
+                z-index: 2;
+            }
+
+            .hero-badge {
+                display: inline-block;
+                background: var(--yellow);
+                color: var(--navy);
+                padding: 7px 20px;
+                border-radius: 25px;
+                font-size: 0.78rem;
+                font-weight: 800;
+                letter-spacing: 1px;
+                text-transform: uppercase;
+                margin-bottom: 20px;
+            }
+
+            .hero-text h1 {
+                font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+                font-weight: 900;
+                color: var(--navy);
+                line-height: 1.1;
+                margin-bottom: 20px;
+                text-transform: uppercase;
+            }
+
+            .hero-text h1 span {
+                color: var(--yellow-dark);
+            }
+
+            .hero-text p {
+                font-size: 1rem;
+                color: var(--gray);
+                line-height: 1.8;
+                margin-bottom: 32px;
+                max-width: 460px;
+            }
+
+            .hero-btns {
+                display: flex;
+                gap: 14px;
+                flex-wrap: wrap;
+                margin-bottom: 38px;
+            }
+
+            .hero-stats {
+                display: flex;
+                align-items: center;
+                gap: 20px;
+                flex-wrap: wrap;
+            }
+
+            .hero-stat {
+                text-align: center;
+            }
+
+            .hero-stat .count-num {
+                font-size: 2rem;
+                font-weight: 900;
+                color: var(--navy);
+                display: inline;
+            }
+
+            .hero-stat .lbl {
+                display: block;
+                font-size: 0.75rem;
+                color: var(--gray);
+                font-weight: 500;
+                margin-top: 2px;
+            }
+
+            .hero-stat-divider {
+                width: 1px;
+                height: 40px;
+                background: rgba(10, 63, 92, 0.2);
+            }
+
+            .hero-image {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                position: relative;
+                z-index: 2;
+            }
+
+            .hero-image img {
+                max-height: 520px;
+                width: 100%;
+                object-fit: contain;
+                animation: heroFloat 4s ease-in-out infinite;
+                filter: drop-shadow(0 20px 40px rgba(10, 63, 92, 0.12));
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  PAGE SECTION LABEL (Between hero & about)                 */
+            /* ─────────────────────────────────────────────────────────── */
+            .page-section-label {
+                text-align: center;
+                padding: 60px 5% 10px;
+            }
+
+            .page-section-label h2 {
+                font-size: clamp(1.5rem, 2.5vw, 2rem);
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 12px;
+            }
+
+            .title-divider {
+                width: 80px;
+                height: 4px;
+                background: var(--yellow);
+                border-radius: 3px;
+                margin: 0 auto;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  ABOUT SECTION                                              */
+            /* ─────────────────────────────────────────────────────────── */
+            .about {
+                padding: 60px 0 80px;
+                background: var(--white);
+            }
+
+            .about-container {
+                display: flex;
+                align-items: center;
+                gap: 70px;
+            }
+
+            .about-image-col {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .about-img-wrapper {
+                position: relative;
+            }
+
+            .about-img-wrapper img {
+                width: 100%;
+                border-radius: var(--radius-lg);
+                box-shadow: var(--shadow-lg);
+                object-fit: cover;
+                height: 380px;
+            }
+
+            .about-badge-float {
+                position: absolute;
+                bottom: -20px;
+                right: -20px;
+                background: var(--yellow);
+                color: var(--navy);
+                padding: 18px 22px;
+                border-radius: var(--radius-md);
+                text-align: center;
+                box-shadow: 0 10px 30px rgba(244, 195, 36, 0.45);
+                z-index: 1;
+            }
+
+            .about-badge-float .big {
+                display: block;
+                font-size: 1.9rem;
+                font-weight: 900;
+                line-height: 1;
+            }
+
+            .about-badge-float .small {
+                font-size: 0.72rem;
+                font-weight: 600;
+            }
+
+            .about-deco {
+                position: absolute;
+                top: -16px;
+                left: -16px;
+                width: 100%;
+                height: 100%;
+                border: 4px solid var(--yellow);
+                border-radius: var(--radius-lg);
+                opacity: 0.3;
+                z-index: -1;
+            }
+
+            .about-content {
+                flex: 1.1;
+                min-width: 0;
+            }
+
+            .about-content h2 {
+                font-size: clamp(1.4rem, 2.2vw, 2rem);
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 18px;
+                line-height: 1.3;
+            }
+
+            .about-content p {
+                font-size: 0.95rem;
+                color: var(--gray);
+                line-height: 1.8;
+                margin-bottom: 16px;
+                text-align: justify;
+            }
+
+            .about-features {
+                margin-top: 28px;
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            .feature-item {
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .feature-icon {
+                width: 46px;
+                height: 46px;
+                border-radius: 14px;
+                background: rgba(10, 63, 92, 0.07);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 1.3rem;
+                flex-shrink: 0;
+            }
+
+            .feature-text h4 {
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: var(--navy);
+                margin-bottom: 3px;
+            }
+
+            .feature-text p {
+                font-size: 0.85rem;
+                color: var(--gray);
+                margin: 0;
+                line-height: 1.5;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  CURRICULUM SECTION                                         */
+            /* ─────────────────────────────────────────────────────────── */
+            .curriculum {
+                padding: 80px 0;
+                background: var(--gray-bg);
+            }
+
+            .curriculum-layout {
+                display: flex;
+                align-items: center;
+                gap: 70px;
+            }
+
+            .curriculum-text {
+                flex: 1.1;
+                min-width: 0;
+            }
+
+            .curriculum-text h2 {
+                font-size: clamp(1.4rem, 2.2vw, 2rem);
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 16px;
+                line-height: 1.3;
+            }
+
+            .curriculum-text>p {
+                font-size: 0.95rem;
+                color: var(--gray);
+                line-height: 1.8;
+                margin-bottom: 22px;
+            }
+
+            .curriculum-list {
+                list-style: none;
+                margin-bottom: 22px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .curriculum-list li {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                font-size: 0.95rem;
+                color: var(--gray-dark);
+                font-weight: 500;
+            }
+
+            .check-icon {
+                width: 22px;
+                height: 22px;
+                color: var(--yellow-dark);
+                flex-shrink: 0;
+            }
+
+            .curriculum-note {
+                font-size: 0.88rem;
+                color: var(--gray);
+                line-height: 1.7;
+                font-style: italic;
+            }
+
+            .curriculum-image {
+                flex: 1;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .curriculum-img-wrapper {
+                position: relative;
+                width: 360px;
+                height: 360px;
+            }
+
+            .curriculum-img-wrapper img {
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                border-radius: 50%;
+                box-shadow: var(--shadow-lg);
+                border: 8px solid var(--white);
+            }
+
+            .curriculum-img-wrapper::before {
+                content: '';
+                position: absolute;
+                inset: -12px;
+                border-radius: 50%;
+                border: 4px dashed var(--yellow);
+                opacity: 0.5;
+                animation: float 8s ease-in-out infinite;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  GRADE LEVELS                                               */
+            /* ─────────────────────────────────────────────────────────── */
+            .grade-levels {
+                padding: 70px 5%;
+                background: var(--white);
+            }
+
+            .grade-container {
+                max-width: 950px;
+                margin: 0 auto;
+            }
+
+            .grade-buttons {
+                display: flex;
+                justify-content: center;
+                gap: 24px;
+                margin-bottom: 40px;
+                flex-wrap: wrap;
+            }
+
+            .grade-btn {
+                width: 150px;
+                height: 150px;
+                border-radius: 50%;
+                font-weight: 800;
+                font-size: 1.05rem;
+                border: 5px solid var(--white);
+                cursor: pointer;
+                transition: var(--trans);
+                line-height: 1.4;
+                text-align: center;
+                box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+            }
+
+            .grade-btn small {
+                display: block;
+                font-size: 0.7rem;
+                font-weight: 500;
+                opacity: 0.85;
+                margin-top: 2px;
+            }
+
+            .grade-btn:hover,
+            .grade-btn.active {
+                transform: translateY(-6px) scale(1.06);
+                box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+            }
+
+            /* Grade button colors */
+            .grade-btn.grade-7 {
+                background: var(--yellow);
+                color: var(--navy);
+            }
+
+            .grade-btn.grade-8 {
+                background: var(--navy);
+                color: var(--white);
+            }
+
+            .grade-btn.grade-9 {
+                background: var(--teal);
+                color: var(--white);
+            }
+
+            .grade-btn.grade-7:hover,
+            .grade-btn.grade-7.active {
+                box-shadow: 0 16px 40px rgba(244, 195, 36, 0.5);
+            }
+
+            .grade-btn.grade-8:hover,
+            .grade-btn.grade-8.active {
+                box-shadow: 0 16px 40px rgba(10, 63, 92, 0.45);
+            }
+
+            .grade-btn.grade-9:hover,
+            .grade-btn.grade-9.active {
+                box-shadow: 0 16px 40px rgba(26, 127, 161, 0.45);
+            }
+
+            .grade-content {
+                display: none;
+                animation: fadeIn 0.4s ease;
+            }
+
+            .grade-content.active {
+                display: block;
+            }
+
+            @keyframes fadeIn {
+                from {
+                    opacity: 0;
+                    transform: translateY(12px);
+                }
+
+                to {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+
+            .grade-info {
+                background: var(--gray-bg);
+                border-radius: var(--radius-lg);
+                padding: 40px;
+                display: flex;
+                gap: 50px;
+                align-items: flex-start;
+                border: 2px solid var(--gray-light);
+            }
+
+            .grade-info-text {
+                flex: 1;
+            }
+
+            .grade-info-text h3 {
+                font-size: 1.35rem;
+                font-weight: 800;
+                color: var(--navy);
+                margin-bottom: 14px;
+            }
+
+            .grade-info-text p {
+                font-size: 0.93rem;
+                color: var(--gray);
+                line-height: 1.8;
+            }
+
+            .grade-subjects {
+                flex: 1;
+            }
+
+            .grade-subjects h4 {
+                font-size: 0.8rem;
+                font-weight: 700;
+                color: var(--navy);
+                margin-bottom: 14px;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+            }
+
+            .subject-tags {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .subject-tag {
+                display: inline-block;
+                padding: 5px 14px;
+                background: var(--navy);
+                color: var(--white);
+                border-radius: 20px;
+                font-size: 0.78rem;
+                font-weight: 600;
+                transition: var(--trans);
+            }
+
+            .subject-tag:hover {
+                background: var(--yellow);
+                color: var(--navy);
+                cursor: default;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  FACILITIES SECTION                                         */
+            /* ─────────────────────────────────────────────────────────── */
+            .facilities {
+                background: var(--navy);
+                clip-path: polygon(0 7%, 100% 0, 100% 100%, 0 100%);
+                padding: 110px 5% 80px;
+                margin-top: -2px;
+            }
+
+            .facilities-inner {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                align-items: flex-start;
+                gap: 50px;
+            }
+
+            .facilities-header-col {
+                flex: 0 0 280px;
+                color: #ffffff !important;
+                padding-top: 20px;
+            }
+
+            .facilities-header-col h2 {
+                font-size: 2.2rem;
+                font-weight: 900;
+                color: #ffffff !important;
+        margin-bottom: 14px;
+            }
+
+            .fac-divider {
+                width: 50px;
+                height: 4px;
+                background: var(--yellow);
+                border-radius: 3px;
+                margin-bottom: 18px;
+            }
+
+            .facilities-header-col p {
+                font-size: 0.9rem;
+                color: #ffffff !important;
+                line-height: 1.8;
+            }
+
+            .facilities-grid {
+                flex: 1;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 18px;
+            }
+
+            .facility-card {
+                position: relative;
+                border-radius: var(--radius-md);
+                overflow: hidden;
+                cursor: pointer;
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+            }
+
+            .facility-card img {
+                width: 100%;
+                height: 230px;
+                object-fit: cover;
+                transition: transform 0.5s ease;
+            }
+
+            .facility-card:hover img {
+                transform: scale(1.08);
+            }
+
+            .facility-overlay {
+                position: absolute;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                background: linear-gradient(transparent, rgba(10, 63, 92, 0.92));
+                padding: 22px 16px 16px;
+                color: #ffffff !important;
+                transform: translateY(4px);
+                transition: transform 0.3s;
+            }
+
+            .facility-card:hover .facility-overlay {
+                transform: translateY(0);
+            }
+
+            .facility-overlay h4 {
+                font-size: 0.95rem;
+                font-weight: 700;
+                margin-bottom: 4px;
+            }
+
+            .facility-overlay p {
+                font-size: 0.78rem;
+                opacity: 0.82;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  TESTIMONIALS SECTION                                       */
+            /* ─────────────────────────────────────────────────────────── */
+            .testimonials {
+                background: var(--navy-dark);
+                padding: 80px 5%;
+                margin-top: -2px;
+            }
+
+            .testi-wrapper {
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .testimonials .section-header h2 {
+                color: var(--white);
+            }
+
+            .testimonials .section-header p {
+                color: rgba(255, 255, 255, 0.75) !important;
+            }
+
+            .testi-title {
+                font-size: clamp(1.7rem, 3vw, 2.4rem);
+                font-weight: 800;
+                color: var(--white);
+                margin-bottom: 12px;
+            }
+
+            .testi-sub {
+                font-size: 0.95rem;
+                color: rgba(255, 255, 255, 0.65);
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .testi-grid {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 22px;
+                margin-top: 50px;
+            }
+
+            .testi-card {
+                background: rgba(255, 255, 255, 0.07);
+                backdrop-filter: blur(10px);
+                border: 1px solid rgba(255, 255, 255, 0.12);
+                border-radius: var(--radius-lg);
+                padding: 28px;
+                transition: var(--trans);
+            }
+
+            .testi-card:hover {
+                background: rgba(255, 255, 255, 0.12);
+                transform: translateY(-5px);
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+            }
+
+            .testi-stars {
+                color: var(--yellow);
+                font-size: 1rem;
+                margin-bottom: 14px;
+                letter-spacing: 2px;
+            }
+
+            .testi-text {
+                font-size: 0.9rem;
+                color: rgba(255, 255, 255, 0.88);
+                line-height: 1.8;
+                font-style: italic;
+                margin-bottom: 20px;
+            }
+
+            .testi-author {
+                display: flex;
+                align-items: center;
+                gap: 13px;
+                margin-bottom: 18px;
+            }
+
+            .testi-author img {
+                width: 52px;
+                height: 52px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 3px solid var(--yellow);
+                flex-shrink: 0;
+            }
+
+            .testi-author-info .name {
+                display: block;
+                font-weight: 700;
+                color: var(--white);
+                font-size: 0.92rem;
+            }
+
+            .testi-author-info .role {
+                display: block;
+                font-size: 0.78rem;
+                color: rgba(255, 255, 255, 0.55);
+                margin-top: 2px;
+            }
+
+            .testi-video-btn {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                background: var(--yellow);
+                color: var(--navy);
+                border: none;
+                padding: 8px 18px;
+                border-radius: 20px;
+                font-weight: 700;
+                font-size: 0.82rem;
+                cursor: pointer;
+                transition: var(--trans);
+            }
+
+            .testi-video-btn:hover {
+                background: var(--white);
+                transform: translateY(-2px);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  ENROLLMENT CTA BANNER                                      */
+            /* ─────────────────────────────────────────────────────────── */
+            .enrollment-cta {
+                padding: 0 5%;
+                transform: translateY(-5px);
+                position: relative;
+                z-index: 5;
+            }
+
+            .cta-inner {
+                max-width: 1100px;
+                margin: 0 auto;
+                border-radius: var(--radius-xl);
+                overflow: hidden;
+                position: relative;
+                min-height: 320px;
+                display: flex;
+                align-items: center;
+                box-shadow: var(--shadow-lg);
+            }
+
+            .cta-bg-img {
+                position: absolute;
+                inset: 0;
+                width: 100%;
+                height: 100%;
+                object-fit: cover;
+                z-index: 0;
+            }
+
+            .cta-overlay {
+                position: absolute;
+                inset: 0;
+                background: linear-gradient(90deg, rgba(10, 63, 92, 0.88) 0%, rgba(10, 63, 92, 0.3) 100%);
+                z-index: 1;
+            }
+
+            .cta-box {
+                position: relative;
+                z-index: 2;
+                background: rgba(244, 195, 36, 0.97);
+                padding: 38px 42px;
+                border-radius: var(--radius-lg);
+                max-width: 360px;
+                margin-left: 50px;
+                box-shadow: 0 14px 40px rgba(244, 195, 36, 0.5);
+            }
+
+            .cta-box h3 {
+                font-size: 1.6rem;
+                font-weight: 900;
+                color: var(--navy);
+                margin-bottom: 10px;
+            }
+
+            .cta-box p {
+                font-size: 0.9rem;
+                color: var(--navy-mid);
+                line-height: 1.7;
+                margin-bottom: 22px;
+            }
+
+            .btn-enroll {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: var(--navy);
+                color: var(--white);
+                padding: 13px 28px;
+                border-radius: 30px;
+                font-weight: 700;
+                font-size: 0.95rem;
+                transition: var(--trans);
+                width: 100%;
+                justify-content: center;
+            }
+
+            .btn-enroll:hover {
+                background: var(--navy-dark);
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(10, 63, 92, 0.4);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  FAQ SECTION                                                */
+            /* ─────────────────────────────────────────────────────────── */
+            .faq {
+                padding: 80px 0;
+                background: var(--white);
+            }
+
+            .faq-container {
+                max-width: 1000px;
+            }
+
+            .faq-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 16px;
+            }
+
+            .faq-item {
+                background: var(--gray-bg);
+                border-radius: var(--radius-md);
+                overflow: hidden;
+                border: 2px solid transparent;
+                transition: border-color 0.3s;
+            }
+
+            .faq-item.open {
+                border-color: var(--yellow);
+            }
+
+            .faq-question {
+                padding: 20px 22px;
+                cursor: pointer;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                gap: 12px;
+                font-weight: 600;
+                font-size: 0.9rem;
+                color: var(--navy);
+                user-select: none;
+            }
+
+            .faq-icon {
+                font-size: 1.4rem;
+                color: var(--navy);
+                transition: transform 0.3s;
+                line-height: 1;
+                flex-shrink: 0;
+            }
+
+            .faq-item.open .faq-icon {
+                transform: rotate(45deg);
+                color: var(--yellow-dark);
+            }
+
+            .faq-answer {
+                max-height: 0;
+                overflow: hidden;
+                transition: max-height 0.4s ease;
+            }
+
+            .faq-answer-inner {
+                padding: 0 22px 20px;
+                font-size: 0.88rem;
+                color: var(--gray);
+                line-height: 1.75;
+            }
+
+            .faq-item.open .faq-answer {
+                max-height: 200px;
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  NEWS & EVENTS SECTION                                      */
+            /* ─────────────────────────────────────────────────────────── */
+            .news {
+                padding: 80px 0;
+                background: var(--gray-bg);
+            }
+
+            .news-container {
+                max-width: 1200px;
+            }
+
+            .news-slider-wrapper {
+                position: relative;
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                max-width: 1100px;
+                margin: 0 auto;
+            }
+
+            .news-arrow {
+                width: 46px;
+                height: 46px;
+                border-radius: 50%;
+                background: var(--white);
+                border: 2px solid var(--gray-light);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                flex-shrink: 0;
+                color: var(--navy);
+                transition: var(--trans);
+                box-shadow: var(--shadow-sm);
+            }
+
+            .news-arrow:hover {
+                background: var(--navy);
+                color: var(--white);
+                border-color: var(--navy);
+                transform: scale(1.08);
+            }
+
+            .news-grid {
+                flex: 1;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 26px;
+            }
+
+            .news-card {
+                background: var(--white);
+                border-radius: var(--radius-lg);
+                overflow: hidden;
+                box-shadow: var(--shadow-sm);
+                transition: var(--trans);
+                display: flex;
+                flex-direction: column;
+            }
+
+            .news-card:hover {
+                transform: translateY(-8px);
+                box-shadow: var(--shadow-lg);
+            }
+
+            .news-card>img {
+                width: 100%;
+                height: 220px;
+                object-fit: cover;
+            }
+
+            .news-card-body {
+                padding: 24px;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .news-date {
+                font-size: 0.8rem;
+                color: var(--yellow-dark);
+                font-weight: 600;
+                margin-bottom: 10px;
+            }
+
+            .news-card-body h3 {
+                font-size: 1.05rem;
+                font-weight: 700;
+                color: var(--navy);
+                margin-bottom: 10px;
+                line-height: 1.45;
+            }
+
+            .news-card-body p {
+                font-size: 0.88rem;
+                color: var(--gray);
+                line-height: 1.7;
+                margin-bottom: 18px;
+                flex: 1;
+            }
+
+            .news-card-body a {
+                display: inline-block;
+                background: var(--navy);
+                color: var(--white);
+                padding: 9px 22px;
+                border-radius: 25px;
+                font-weight: 700;
+                font-size: 0.85rem;
+                transition: var(--trans);
+            }
+
+            .news-card-body a:hover {
+                background: var(--yellow);
+                color: var(--navy);
+                transform: translateY(-2px);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  FOOTER                                                     */
+            /* ─────────────────────────────────────────────────────────── */
+            footer {
+                background: var(--navy-dark);
+                color: rgba(255, 255, 255, 0.75) !important;
+                border-top: 5px solid var(--yellow);
+            }
+
+            .footer-inner {
+                padding: 60px 5% 30px;
+            }
+
+            .footer-grid {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: grid;
+                grid-template-columns: 2fr 1.2fr 1fr 1.4fr;
+                gap: 45px;
+                padding-bottom: 40px;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+
+            .footer-brand {
+                min-width: 0;
+            }
+
+            .footer-logo {
+                height: 46px;
+                width: auto;
+                margin-bottom: 18px;
+                filter: brightness(0) invert(1);
+                opacity: 0.9;
+            }
+
+            .footer-brand p {
+                font-size: 0.87rem;
+                line-height: 1.8;
+                color: rgba(255, 255, 255, 0.6);
+                margin-bottom: 22px;
+            }
+
+            .footer-social {
+                display: flex;
+                gap: 10px;
+            }
+
+            .footer-social a {
+                width: 38px;
+                height: 38px;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.1);
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: rgba(255, 255, 255, 0.75) !important;
+                transition: var(--trans);
+            }
+
+            .footer-social a:hover {
+                background: var(--yellow);
+                color: var(--navy);
+                transform: translateY(-3px);
+            }
+
+            .footer-col {
+                text-align: left !important;
+            }
+
+            .footer-col h4 {
+                font-size: 0.9rem;
+                font-weight: 700;
+                color: var(--white);
+                margin-bottom: 18px;
+                letter-spacing: 0.5px;
+            }
+
+            .footer-col ul {
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                padding: 0;
+                margin: 0;
+            }
+
+            .footer-col ul li a {
+                font-size: 0.85rem;
+                color: rgba(255, 255, 255, 0.6);
+                transition: color 0.3s;
+            }
+
+            .footer-col ul li a:hover {
+                color: var(--yellow);
+            }
+
+            .footer-col address {
+                font-style: normal;
+                font-size: 0.85rem;
+                color: rgba(255, 255, 255, 0.6);
+                line-height: 2;
+            }
+
+            .ft-accent {
+                color: var(--yellow);
+            }
+
+            .hours-list {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                margin: 0 0 6px 0;
+                padding: 0;
+            }
+
+            .hours-list li {
+                font-size: 0.84rem;
+                color: rgba(255, 255, 255, 0.6);
+            }
+
+            .newsletter-sub {
+                font-size: 0.82rem;
+                color: rgba(255, 255, 255, 0.5);
+                margin-bottom: 10px;
+            }
+
+            .newsletter-form {
+                display: flex;
+                gap: 8px;
+            }
+
+            .newsletter-form input {
+                flex: 1;
+                padding: 9px 14px;
+                border-radius: 22px;
+                border: 1px solid rgba(255, 255, 255, 0.2);
+                background: rgba(255, 255, 255, 0.08);
+                color: var(--white);
+                font-size: 0.82rem;
+                font-family: 'Poppins', sans-serif;
+                outline: none;
+                transition: border-color 0.3s;
+            }
+
+            .newsletter-form input::placeholder {
+                color: rgba(255, 255, 255, 0.4);
+            }
+
+            .newsletter-form input:focus {
+                border-color: var(--yellow);
+            }
+
+            .newsletter-form button {
+                background: var(--yellow);
+                color: var(--navy);
+                padding: 9px 18px;
+                border-radius: 22px;
+                border: none;
+                font-weight: 700;
+                font-size: 0.82rem;
+                font-family: 'Poppins', sans-serif;
+                cursor: pointer;
+                transition: var(--trans);
+            }
+
+            .newsletter-form button:hover {
+                background: var(--white);
+            }
+
+            .footer-bottom {
+                background: rgba(0, 0, 0, 0.2);
+                padding: 18px 5%;
+            }
+
+            .footer-bottom-inner {
+                max-width: 1200px;
+                margin: 0 auto;
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 8px;
+            }
+
+            .footer-bottom p {
+                font-size: 0.82rem;
+                color: rgba(255, 255, 255, 0.45);
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  RESPONSIVE — Tablet (≤ 1024px)                            */
+            /* ─────────────────────────────────────────────────────────── */
+            @media (max-width: 1024px) {
+                .about-container {
+                    gap: 45px;
+                }
+
+                .curriculum-layout {
+                    gap: 45px;
+                }
+
+                .curriculum-img-wrapper {
+                    width: 300px;
+                    height: 300px;
+                }
+
+                .facilities-inner {
+                    flex-direction: column;
+                }
+
+                .facilities-header-col {
+                    flex: none;
+                    padding-top: 0;
+                }
+
+                .facilities-grid {
+                    grid-template-columns: repeat(3, 1fr);
+                }
+
+                .footer-grid {
+                    grid-template-columns: 1fr 1fr;
+                    gap: 35px;
+                }
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  RESPONSIVE — Mobile (≤ 900px)                             */
+            /* ─────────────────────────────────────────────────────────── */
+            @media (max-width: 900px) {
+
+                /* Nav */
+                .nav-links,
+                .nav-right {
+                    display: none;
+                }
+
+                .hamburger {
+                    display: flex;
+                }
+
+                .nav-links.open {
+                    display: flex;
+                    flex-direction: column;
+                    position: absolute;
+                    top: 100%;
+                    left: 0;
+                    right: 0;
+                    background: var(--white);
+                    padding: 20px 5%;
+                    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+                    gap: 16px;
+                    z-index: 999;
+                }
+
+                .nav-links.open~.nav-right {
+                    display: flex;
+                    padding: 0 5% 16px;
+                    background: var(--white);
+                }
+
+                /* Hero */
+                .hero {
+                    padding: 110px 5% 50px;
+                }
+
+                .hero-container {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .hero-image {
+                    order: -1;
+                }
+
+                .hero-image img {
+                    max-height: 320px;
+                }
+
+                .hero-text p {
+                    max-width: 100%;
+                }
+
+                .hero-btns {
+                    justify-content: center;
+                }
+
+                .hero-stats {
+                    justify-content: center;
+                }
+
+                /* About */
+                .about-container {
+                    flex-direction: column;
+                }
+
+                .about-badge-float {
+                    right: 10px;
+                    bottom: -15px;
+                }
+
+                /* Curriculum */
+                .curriculum-layout {
+                    flex-direction: column-reverse;
+                }
+
+                .curriculum-img-wrapper {
+                    width: 260px;
+                    height: 260px;
+                }
+
+                /* Grade */
+                .grade-info {
+                    flex-direction: column;
+                    gap: 28px;
+                }
+
+                /* Facilities */
+                .facilities {
+                    clip-path: polygon(0 4%, 100% 0, 100% 100%, 0 100%);
+                    padding-top: 80px;
+                }
+
+                .facilities-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                /* Testimonials */
+                .testi-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                /* CTA */
+                .cta-box {
+                    margin-left: 20px;
+                    margin-right: 20px;
+                    max-width: 100%;
+                }
+
+                /* FAQ */
+                .faq-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                /* News */
+                .news-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .news-arrow {
+                    display: none;
+                }
+            }
+
+            /* ─────────────────────────────────────────────────────────── */
+            /*  RESPONSIVE — Small Mobile (≤ 600px)                       */
+            /* ─────────────────────────────────────────────────────────── */
+            @media (max-width: 600px) {
+                .nav-top {
+                    display: none;
+                }
+
+                .hero-text h1 {
+                    font-size: 2rem;
+                }
+
+                .grade-btn {
+                    width: 120px;
+                    height: 120px;
+                    font-size: 0.9rem;
+                }
+
+                .footer-grid {
+                    grid-template-columns: 1fr;
+                }
+
+                .footer-bottom-inner {
+                    flex-direction: column;
+                    text-align: center;
+                }
+
+                .cta-inner {
+                    min-height: 400px;
+                }
+
+                .cta-box {
+                    margin: 20px;
+                    padding: 28px 24px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <!-- ============================================================
+         NAVIGATION
+    ============================================================ -->
+        <nav class="navbar" id="navbar">
+            <div class="nav-top">
+                <span>&#128222; 08118817757</span>
+                &nbsp;|&nbsp;
+                <span>&#9993; cs@edelweiss.sch.id</span>
+                &nbsp;|&nbsp;
+                <span>&#128205; Jl. Ratna - Jatibening No.18A, Bekasi</span>
+            </div>
+            <div class="nav-main-wrapper">
+                <div class="nav-main">
+                    <a href="#home" class="nav-logo">
+                        <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/logo-scaled.png"
+                            alt="SMP Edelweiss School">
+                    </a>
+                    <ul class="nav-links" id="navLinks">
+                        <li><a href="#home" class="nav-link active">Home</a></li>
+                        <li><a href="#tentang" class="nav-link">About Us</a></li>
+                        <li><a href="#akademik" class="nav-link">Academics</a></li>
+                        <li><a href="#fasilitas" class="nav-link">Facilities</a></li>
+                        <li><a href="#kontak" class="nav-link">Contact Us</a></li>
+                    </ul>
+                    <div class="nav-right">
+                        <a href="#daftar" class="nav-cta">Enroll Now</a>
+                    </div>
+                    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- ============================================================
+         HERO SECTION
+    ============================================================ -->
+        <section class="hero" id="home">
+            <!-- Floating decorative shapes -->
+            <div class="hero-shapes" aria-hidden="true">
+                <div class="shape shape-circle s1"></div>
+                <div class="shape shape-circle s2"></div>
+                <div class="shape shape-ring s3"></div>
+                <div class="shape shape-ring s4"></div>
+                <div class="shape shape-triangle s5"></div>
+                <div class="shape shape-triangle s6"></div>
+                <div class="shape shape-dot s7"></div>
+                <div class="shape shape-dot s8"></div>
+                <div class="shape shape-wave s9"></div>
+            </div>
+
+            <div class="hero-container">
+                <div class="hero-text fade-up">
+                    <span class="hero-badge">&#10022; SMP Edelweiss School</span>
+                    <h1>BUILDING<br><span>CHARACTER</span><br>&amp; ACHIEVEMENT</h1>
+                    <p>Providing an innovative, supportive and inspiring learning environment
+                        to maximise the potential of every students at Edelweiss School.</p>
+                    <div class="hero-btns">
+                        <a href="https://wa.me/628118817757" class="btn-primary">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                            </svg>
+                            Contact Us
+                        </a>
+
+                    </div>
+
+                </div>
+                <div class="hero-image fade-up">
+                    <img src="images/academic_image.png"
+                        alt="Siswa SMP Edelweiss School yang bersemangat">
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         SECTION TITLE — Pendidikan Menengah Pertama
+    ============================================================ -->
+
+
+        <!-- ============================================================
+         ABOUT SECTION
+    ============================================================ -->
+        <section class="about" id="tentang">
+            <div class="section-container about-container">
+                <div class="about-image-col fade-up">
+                    <div class="about-img-wrapper">
+                        <img src="images/about_image.png"
+                            alt="Suasana ruang kelas SMP Edelweiss">
+                        <div class="about-deco" aria-hidden="true"></div>
+                    </div>
+                </div>
+                <div class="about-content fade-up">
+                    <span class="section-label">About Us</span>
+                    <h2>Discover Your Future at SMP Edelweiss</h2>
+                    <p>At SMP Edelweiss, we believe that middle school is more than just a stepping stone its where the
+                        magic of
+                        discovery happens. We see each student as a unique individual,
+                        and our mission is to nurture their potential through a journey that is as fun as it is
+                        academically rigorous.</p>
+                    <p>We dont just teach; we inspire. By combining a world-class Pearson curriculum with a vibrant,
+                        joy-filled
+                        learning environment, we ensure that every student feels excited to walk through our doors each
+                        morning.</p>
+                    <div class="about-features">
+                        <div class="feature-item">
+                            <div class="feature-icon">&#127891;</div>
+                            <div class="feature-text">
+                                <h4>Fun & Dynamic Learning</h4>
+                                <p>Forget boring lectures! Our classrooms are active, hands-on, and designed to keep
+                                    students engaged and thinking critically.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">&#11088;</div>
+                            <div class="feature-text">
+                                <h4>Global Standards</h4>
+                                <p>We utilize the internationally recognized Pearson curriculum,
+                                    giving our students a competitive edge by blending global perspectives with local
+                                    wisdom.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">&#128300;</div>
+                            <div class="feature-text">
+                                <h4>Holistic Growth</h4>
+                                <p>We focus on your child's entire being—academics, emotional
+                                    intelligence, social skills, and character—preparing them not just for high school,
+                                    but for life.</p>
+                                <p style="margin-top: 10px; font-weight: 600; color: var(--navy);">At SMP Edelweiss, we
+                                    re not just building students; we re building the leaders, thinkers, and innovators
+                                    of tomorrow. Join our community of over 250 active, happy learners today!</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         CURRICULUM SECTION
+    ============================================================ -->
+        <section class="curriculum" id="akademik">
+            <div class="section-container curriculum-layout">
+                <div class="curriculum-text fade-up">
+                    <span class="section-label">Academic</span>
+                    <h2>SMP Edelweiss Curriculum</h2>
+                    <p>At SMP Edelweiss, our ELITS curriculum (Edelweiss Learning Initiatives for Transformative
+                        Studies)
+                        empowers students to reach their fullest potential. We provide a transformative
+                        learning experience cantered on critical thinking, global awareness, and a leadership program
+                        focused on:</p>
+                    <ul class="curriculum-list">
+                        <li>
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Integration of Academic Standards (National & International Synergy)
+                        </li>
+                        <li>
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Contextual Learning
+                        </li>
+                        <li>
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Development of Literacy and Analytical Skills
+                        </li>
+                        <li>
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Global Citizenship Education
+                        </li>
+                        <li>
+                            <svg class="check-icon" fill="currentColor" viewBox="0 0 20 20">
+                                <path fill-rule="evenodd"
+                                    d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z"
+                                    clip-rule="evenodd" />
+                            </svg>
+                            Character Development and Individual Skills
+                        </li>
+                    </ul>
+                    <p class="curriculum-note">Our learning approach emphasises
+                        active student participation, experimentation, and collaborative projects to prepare them to
+                        become future leaders.</p>
+                </div>
+                <div class="curriculum-image fade-up">
+                    <div class="curriculum-img-wrapper">
+                        <img src="images/academic_image.png"
+                            alt="Siswa belajar di laboratorium sains Edelweiss">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         GRADE LEVEL TABS
+    ============================================================ -->
+        <section class="grade-levels">
+            <div class="grade-container">
+                <div class="grade-buttons">
+                    <button class="grade-btn grade-7 active" data-grade="7">
+                        Grade 7<br>
+                    </button>
+                    <button class="grade-btn grade-8" data-grade="8">
+                        Grade 8<br>
+                    </button>
+                    <button class="grade-btn grade-9" data-grade="9">
+                        Grade 9<br>
+                    </button>
+                </div>
+
+                <div class="grade-content active" id="grade-7">
+                    <div class="grade-info">
+                        <div class="grade-info-text">
+                            <h3>Grade 7 A Solid Foundation</h3>
+                            <p>The first year at SMP Edelweiss is designed to help students adapt to their new
+                                environment whilst building a solid academic foundation.
+                                The focus is on developing good study habits, curiosity and self-confidence.</p>
+
+                        </div>
+                        <div class="grade-subjects">
+                            <h4>Mata Pelajaran</h4>
+                            <div class="subject-tags">
+                                <span class="subject-tag">Mathematics</span>
+                                <span class="subject-tag">Integrated Science</span>
+                                <span class="subject-tag">English</span>
+                                <span class="subject-tag">Computing</span>
+                                <span class="subject-tag">Bahasa Indonesia</span>
+                                <span class="subject-tag">Global Citizenship</span>
+                                <span class="subject-tag">Music</span>
+                                <span class="subject-tag">Physical Education</span>
+                                <span class="subject-tag">Religion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grade-content" id="grade-8">
+                    <div class="grade-info">
+                        <div class="grade-info-text">
+                            <h3>Year 8 Exploration &amp; Development</h3>
+                            <p>In Year 8, Students begin to explore their interests and talents in greater depth. The
+                                science project programme, competitions and leadership activities are further
+                                strengthened to develop students’ analytical skills and creativity.</p>
+                        </div>
+                        <div class="grade-subjects">
+                            <h4>Mata Pelajaran</h4>
+                            <div class="subject-tags">
+                                <span class="subject-tag">Mathematics</span>
+                                <span class="subject-tag">Integrated Science</span>
+                                <span class="subject-tag">English</span>
+                                <span class="subject-tag">Computing</span>
+                                <span class="subject-tag">Bahasa Indonesia</span>
+                                <span class="subject-tag">Global Citizenship</span>
+                                <span class="subject-tag">Music</span>
+                                <span class="subject-tag">Physical Education</span>
+                                <span class="subject-tag">Religion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="grade-content" id="grade-9">
+                    <div class="grade-info">
+                        <div class="grade-info-text">
+                            <h3>Year 9 Preparing for Upper Secondary/High School</h3>
+                            <p>Year 9 focuses on comprehensive academic reinforcement to prepare students for both
+                                national and Pearson examinations, whilst also helping them choose their next stage of
+                                education.</p>
+                        </div>
+                        <div class="grade-subjects">
+                            <h4>Mata Pelajaran</h4>
+                            <div class="subject-tags">
+                                <span class="subject-tag">Mathematics</span>
+                                <span class="subject-tag">Integrated Science</span>
+                                <span class="subject-tag">English</span>
+                                <span class="subject-tag">Computing</span>
+                                <span class="subject-tag">Bahasa Indonesia</span>
+                                <span class="subject-tag">Global Citizenship</span>
+                                <span class="subject-tag">Music</span>
+                                <span class="subject-tag">Physical Education</span>
+                                <span class="subject-tag">Religion</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         FACILITIES SECTION
+    ============================================================ -->
+        <section class="facilities" id="fasilitas">
+            <div class="facilities-inner">
+                <div class="facilities-header-col fade-up">
+                    <h2>Facilities</h2>
+                    <div class="fac-divider"></div>
+                    <p>Kami menyediakan fasilitas lengkap dan modern untuk mendukung proses belajar mengajar serta
+                        pengembangan minat dan bakat siswa SMP Edelweiss School.</p>
+                    <a href="#" class="btn-outline-white">View All &#8594;</a>
+                </div>
+                <div class="facilities-grid">
+                    <div class="facility-card fade-up">
+                        <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/facility_classroom.jpg"
+                            alt="Ruang Kelas Interaktif SMP Edelweiss">
+                        <div class="facility-overlay">
+                            <h4>Interactive Classrooms</h4>
+                            <p>Equipped with projectors and digital boards</p>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-up">
+                        <img src="images/lab_image.png"
+                            alt="Laboratorium Sains SMP Edelweiss">
+                        <div class="facility-overlay">
+                            <h4>Science Laboratory</h4>
+                            <p>Complete &amp; modern science equipment</p>
+                        </div>
+                    </div>
+                    <div class="facility-card fade-up">
+                        <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/facility_sports.jpg"
+                            alt="Lapangan Olahraga SMP Edelweiss">
+                        <div class="facility-overlay">
+                            <h4>Sports Field</h4>
+                            <p>Outdoor multifunctional sports area</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         ENROLLMENT CTA BANNER
+    ============================================================ -->
+        <section class="enrollment-cta" id="daftar">
+            <div class="cta-inner">
+                <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/news_event1.jpg"
+                    alt="Konsultasi Pendaftaran SMP Edelweiss" class="cta-bg-img">
+                <div class="cta-overlay"></div>
+                <div class="cta-box fade-up">
+                    <h3>Enrollment Consultation</h3>
+                    <p>Discuss the educational future of your children with us at SMP Edelweiss School.</p>
+                    <a href="https://wa.me/628118817757" class="btn-enroll">
+                        Enroll Now
+                    <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 9l3 3m0 0l-3 3m3-3H8m13 0a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         FAQ SECTION
+    ============================================================ -->
+        <section class="faq">
+            <div class="section-container faq-container">
+                <div class="section-header">
+                    <span class="section-label">FAQ</span>
+                    <h2>Frequently Asked Questions</h2>
+                    <p>Find answers to common questions about SMP Edelweiss School.</p>
+                </div>
+                <div class="faq-grid">
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>When does the new student admission period start?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">The first wave of enrollment starts from October to December. The second wave will open in January depending on seat availability. Please contact us for more information.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Is there a School Bus facility?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Yes, we provide School Bus services for certain areas. Please contact the administration for route information and bus service fees.</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>What about the extracurricular programs at SMP Edelweiss?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">We have more than 15 extracurricular clubs ranging from Sports (Basketball, Futsal, Swimming), Arts (Music, Dance, Drama), to Academics (Robotics, English Club, Coding, Science Olympiad).</div>
+                        </div>
+                    </div>
+                    <div class="faq-item">
+                        <div class="faq-question">
+                            <span>Are scholarships available for outstanding students?</span>
+                            <span class="faq-icon">+</span>
+                        </div>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">Yes, Edelweiss School provides scholarship programs for academic and non-academic achievements. Please check the new student admissions menu for information on scholarship requirements and application procedures.</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================================
+         FOOTER
+    ============================================================ -->
+        <footer id="kontak">
+            <div class="footer-inner">
+                <div class="footer-grid">
+                    <!-- Brand -->
+                    <div class="footer-brand">
+                        <img src="https://edelweiss.sch.id/wp-content/uploads/2026/05/logo-scaled.png"
+                            alt="SMP Edelweiss School" class="footer-logo">
+                        <p>Becoming a leading educational institution that produces a generation of excellent character, global insight, and high achievement.</p>
+                        <div class="footer-social">
+                            <a href="https://www.instagram.com/edelweiss.school/" target="_blank" aria-label="Instagram">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.7-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.linkedin.com/company/edelweissschool/" target="_blank" aria-label="LinkedIn">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+                                </svg>
+                            </a>
+                            <a href="https://www.tiktok.com/@edelweiss.school" target="_blank" aria-label="TikTok">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
+                                </svg>
+                            </a>
+                            <a href="https://www.youtube.com/c/EdelweissSchoolIndonesia" target="_blank" aria-label="YouTube">
+                                <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                                    <path
+                                        d="M23.495 6.205a3.007 3.007 0 0 0-2.088-2.088c-1.87-.501-9.396-.501-9.396-.501s-7.507-.01-9.396.501A3.007 3.007 0 0 0 .527 6.205a31.247 31.247 0 0 0-.522 5.805 31.247 31.247 0 0 0 .522 5.783 3.007 3.007 0 0 0 2.088 2.088c1.868.502 9.396.502 9.396.502s7.506 0 9.396-.502a3.007 3.007 0 0 0 2.088-2.088 31.247 31.247 0 0 0 .5-5.783 31.247 31.247 0 0 0-.5-5.805zM9.609 15.601V8.408l6.264 3.602z" />
+                                </svg>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Headquarter -->
+                    <div class="footer-col">
+                        <h4>Headquarter</h4>
+                        <address>
+                            <strong class="ft-accent">Address:</strong><br>
+                            Lapangan Tenis, Jl. Ratna - Jatibening No.18A,<br>
+                            RT.010/RW.013, Jatibening, Kec. Pd. Gede,<br>
+                            Bekasi City, West Java 17412<br><br>
+                            <strong class="ft-accent">Phone:</strong> 08118817757<br>
+                            <strong class="ft-accent">Email:</strong> cs@edelweiss.sch.id<br>
+                            <strong class="ft-accent">Web:</strong> www.edelweiss.sch.id
+                        </address>
+                    </div>
+
+                    <!-- Information Links -->
+                    <div class="footer-col">
+                        <h4>Information</h4>
+                        <ul>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Curriculum</a></li>
+                            <li><a href="#">Enrollment</a></li>
+                            <li><a href="#">Facilities</a></li>
+                            <li><a href="#">Activities</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Hours + Newsletter -->
+                    <div class="footer-col">
+                        <h4>Operational Hours</h4>
+                        <ul class="hours-list">
+                            <li>Monday &ndash; Friday: 07:00 &ndash; 16:00</li>
+                            <li>Saturday: 07:00 &ndash; 12:00</li>
+                            <li>Sunday: Closed</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-inner">
+                    <p>Copyright &copy; 2026 SMP Edelweiss School. All rights reserved.</p>
+                    <p>Made with &#10084; for Education</p>
+                </div>
+            </div>
+        </footer>
+</div>
+
+<script>
+/* =============================================================
+   SMP EDELWEISS SCHOOL — Main JavaScript
+============================================================= */
+
+(function() {
+    function initEdelweissWidget() {
+
+    /* ── NAVBAR: scroll shadow effect ─────────────────────── */
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', function () {
+        if (window.scrollY > 60) {
+            navbar.classList.add('scrolled');
+        } else {
+            navbar.classList.remove('scrolled');
+        }
+    });
+
+    /* ── NAVBAR: active link on scroll ────────────────────── */
+    const sections = document.querySelectorAll('section[id], div[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+
+    window.addEventListener('scroll', function () {
+        let current = '';
+        sections.forEach(function (section) {
+            const sectionTop = section.offsetTop - 100;
+            if (window.scrollY >= sectionTop) {
+                current = section.getAttribute('id');
+            }
+        });
+        navLinks.forEach(function (link) {
+            link.classList.remove('active');
+            if (link.getAttribute('href') === '#' + current) {
+                link.classList.add('active');
+            }
+        });
+    });
+
+    /* ── HAMBURGER MENU ────────────────────────────────────── */
+    const hamburger = document.getElementById('hamburger');
+    const navLinksEl = document.getElementById('navLinks');
+
+    if (hamburger && navLinksEl) {
+        hamburger.addEventListener('click', function () {
+            navLinksEl.classList.toggle('open');
+            hamburger.classList.toggle('active');
+        });
+
+        /* Close menu when a link is clicked */
+        navLinksEl.querySelectorAll('a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                navLinksEl.classList.remove('open');
+                hamburger.classList.remove('active');
+            });
+        });
+    }
+
+    /* ── GRADE LEVEL TABS ──────────────────────────────────── */
+    const gradeBtns = document.querySelectorAll('.grade-btn');
+    const gradeContents = document.querySelectorAll('.grade-content');
+
+    gradeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            const target = btn.dataset.grade;
+
+            gradeBtns.forEach(function (b) { b.classList.remove('active'); });
+            gradeContents.forEach(function (c) { c.classList.remove('active'); });
+
+            btn.classList.add('active');
+            const targetEl = document.getElementById('grade-' + target);
+            if (targetEl) { targetEl.classList.add('active'); }
+        });
+    });
+
+    /* ── FAQ ACCORDION ─────────────────────────────────────── */
+    document.querySelectorAll('.faq-question').forEach(function (q) {
+        q.addEventListener('click', function () {
+            const item = q.parentElement;
+            const isOpen = item.classList.contains('open');
+            document.querySelectorAll('.faq-item').forEach(function (i) {
+                i.classList.remove('open');
+            });
+            if (!isOpen) { item.classList.add('open'); }
+        });
+    });
+
+    /* ── COUNTER ANIMATION ─────────────────────────────────── */
+    function animateCounter(el, target, duration) {
+        duration = duration || 1600;
+        var start = 0;
+        var increment = target / (duration / 16);
+        var timer = setInterval(function () {
+            start += increment;
+            if (start >= target) {
+                el.textContent = target;
+                clearInterval(timer);
+            } else {
+                el.textContent = Math.floor(start);
+            }
+        }, 16);
+    }
+
+    /* ── INTERSECTION OBSERVER (fade-up + counters) ────────── */
+    var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+
+                if (entry.target.classList.contains('count-num')) {
+                    var target = parseInt(entry.target.dataset.count, 10);
+                    animateCounter(entry.target, target);
+                    observer.unobserve(entry.target);
+                }
+            }
+        });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.fade-up, .count-num').forEach(function (el) {
+        observer.observe(el);
+    });
+
+    /* ── SMOOTH SCROLL for anchor links ───────────────────── */
+    document.querySelectorAll('a[href^="#"]').forEach(function (anchor) {
+        anchor.addEventListener('click', function (e) {
+            var href = this.getAttribute('href');
+            if (href === '#') return;
+            var target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                var navH = navbar ? navbar.offsetHeight : 80;
+                var top = target.getBoundingClientRect().top + window.scrollY - navH;
+                window.scrollTo({ top: top, behavior: 'smooth' });
+            }
+        });
+    });
+
+    /* ── FACILITY CARD — subtle hover effect ──────────────── */
+    document.querySelectorAll('.facility-card').forEach(function (card) {
+        card.addEventListener('mouseenter', function () {
+            card.querySelector('img').style.transform = 'scale(1.08)';
+        });
+        card.addEventListener('mouseleave', function () {
+            card.querySelector('img').style.transform = 'scale(1)';
+        });
+    });
+
+    /* ── NEWS ARROWS (visual only, no carousel logic needed) ─ */
+    /* Extend here if news cards become a carousel */
+
+    }
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initEdelweissWidget);
+    } else {
+        initEdelweissWidget();
+    }
+})();
+
+</script>
